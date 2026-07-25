@@ -141,29 +141,29 @@ export default function CoursePlayer() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans selection:bg-primary/10 selection:text-primary">
-      {/* Light Header */}
-      <nav className="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-8 z-[100] sticky top-0 shadow-sm">
-        <div className="flex items-center gap-6">
-          <Link href="/student/dashboard" className="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center hover:bg-slate-100 transition-all group border border-slate-200">
-            <ChevronLeft className="w-5 h-5 text-slate-400 group-hover:text-primary group-hover:-translate-x-0.5 transition-all" />
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-primary/5 text-slate-900 flex flex-col font-sans selection:bg-primary/10 selection:text-primary">
+      {/* Enhanced Header */}
+      <nav className="h-20 bg-white/80 backdrop-blur-xl border-b border-slate-200/50 flex items-center justify-between px-6 lg:px-8 z-[100] sticky top-0 shadow-lg shadow-slate-200/50">
+        <div className="flex items-center gap-4 lg:gap-6">
+          <Link href="/student/dashboard" className="w-10 h-10 bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl flex items-center justify-center hover:from-primary hover:to-primary-600 hover:text-white transition-all group border border-slate-200 shadow-sm">
+            <ChevronLeft className="w-5 h-5 text-slate-400 group-hover:text-white group-hover:-translate-x-0.5 transition-all" />
           </Link>
           <div className="flex flex-col">
             <span className="text-[8px] font-black text-primary uppercase tracking-[0.3em] mb-1">Academic Journey</span>
-            <h1 className="text-sm font-black text-slate-900 uppercase tracking-wider truncate max-w-xs lg:max-w-md">
+            <h1 className="text-sm lg:text-base font-black text-slate-900 uppercase tracking-wider truncate max-w-[200px] lg:max-w-md">
               {course?.title || "Classroom"}
             </h1>
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
-           <div className="hidden md:flex items-center gap-4 px-5 py-2 bg-slate-50 rounded-2xl border border-slate-200">
-             <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+        <div className="flex items-center gap-3 lg:gap-4">
+           <div className="hidden md:flex items-center gap-3 lg:gap-4 px-4 lg:px-5 py-2 bg-gradient-to-br from-primary/5 to-primary/10 rounded-2xl border border-primary/20">
+             <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-primary to-primary-600 flex items-center justify-center text-white shadow-lg shadow-primary/30">
                <Award className="w-4 h-4" />
              </div>
              <div className="flex flex-col">
                <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest">Progress</span>
-               <span className="text-xs font-black text-primary">{registration?.progress || 0}%</span>
+               <span className="text-xs lg:text-sm font-black text-primary">{registration?.progress || 0}%</span>
              </div>
            </div>
 
@@ -171,7 +171,7 @@ export default function CoursePlayer() {
               <button 
                 onClick={claimCertificate}
                 disabled={isGraduating}
-                className="px-6 py-2.5 bg-primary text-white rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-primary/20 hover:scale-105 transition-all flex items-center gap-2"
+                className="hidden sm:flex px-4 lg:px-6 py-2.5 bg-gradient-to-r from-primary to-primary-600 text-white rounded-xl text-[9px] lg:text-[10px] font-black uppercase tracking-widest shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/40 hover:scale-105 transition-all flex items-center gap-2"
               >
                 {isGraduating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Award className="w-4 h-4" />}
                 Certificate
@@ -180,7 +180,7 @@ export default function CoursePlayer() {
 
            <button 
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="w-10 h-10 bg-white text-slate-400 border border-slate-200 rounded-xl hover:bg-slate-50 flex items-center justify-center transition-all"
+            className="w-10 h-10 bg-gradient-to-br from-slate-50 to-slate-100 text-slate-400 border border-slate-200 rounded-xl hover:from-primary hover:to-primary-600 hover:text-white flex items-center justify-center transition-all shadow-sm"
            >
              {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
            </button>
@@ -189,11 +189,11 @@ export default function CoursePlayer() {
 
       <div className="flex-1 flex overflow-hidden">
         {/* Main Content Area */}
-        <div className="flex-1 overflow-y-auto bg-[#F8FAFC] scroll-smooth custom-scrollbar">
-          <div className="max-w-5xl mx-auto px-6 py-10 lg:py-16">
+        <div className="flex-1 overflow-y-auto bg-gradient-to-br from-slate-50 via-white to-primary/5 scroll-smooth custom-scrollbar">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 lg:py-12">
             
-            {/* Sequential Tabs */}
-            <div className="flex items-center gap-2 mb-10 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm w-fit">
+            {/* Enhanced Sequential Tabs */}
+            <div className="flex items-center gap-2 mb-8 lg:mb-10 bg-white/80 backdrop-blur-xl p-1.5 rounded-2xl border border-slate-200/50 shadow-xl shadow-slate-200/50 w-fit overflow-x-auto">
                  {[
                    { id: "video", label: "Lecture", icon: Video },
                    { id: "text", label: "Notes", icon: FileText },
@@ -208,12 +208,12 @@ export default function CoursePlayer() {
                       key={tab.id}
                       disabled={locked}
                       onClick={() => setActiveTab(tab.id as any)}
-                      className={`flex items-center gap-3 px-6 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${
-                        active ? 'bg-primary text-white shadow-md' : 
+                      className={`flex items-center gap-2 lg:gap-3 px-4 lg:px-6 py-2.5 lg:py-3 rounded-xl text-[9px] lg:text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${
+                        active ? 'bg-gradient-to-r from-primary to-primary-600 text-white shadow-lg shadow-primary/30' : 
                         locked ? 'text-slate-300 cursor-not-allowed' : 'text-slate-500 hover:bg-slate-50'
                       }`}
                     >
-                      {locked ? <Lock className="w-3.5 h-3.5" /> : <tab.icon className="w-3.5 h-3.5" />}
+                      {locked ? <Lock className="w-3 h-3 lg:w-3.5 lg:h-3.5" /> : <tab.icon className="w-3 h-3 lg:w-3.5 lg:h-3.5" />}
                       {tab.label}
                     </button>
                    );
@@ -226,9 +226,9 @@ export default function CoursePlayer() {
                   key="video"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="space-y-8"
+                  className="space-y-6 lg:space-y-8"
                 >
-                    <div className="bg-black rounded-3xl overflow-hidden shadow-2xl aspect-video relative group">
+                    <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl overflow-hidden shadow-2xl aspect-video relative group border border-slate-700">
                     {currentLesson?.videoUrl ? (
                       <video 
                         src={currentLesson.videoUrl.startsWith('http') 
@@ -242,23 +242,23 @@ export default function CoursePlayer() {
                       />
                     ) : (
                       <div className="w-full h-full flex flex-col items-center justify-center bg-slate-900">
-                        <Video className="w-12 h-12 text-slate-700 mb-4" />
+                        <Video className="w-12 h-12 lg:w-16 lg:h-16 text-slate-700 mb-4" />
                         <p className="text-slate-500 text-[10px] font-black uppercase tracking-widest">Video format unavailable</p>
                       </div>
                     )}
                   </div>
 
-                  <div className="bg-white p-8 md:p-12 rounded-[2rem] border border-slate-200 shadow-sm space-y-6">
+                  <div className="bg-white/80 backdrop-blur-xl p-6 lg:p-8 md:p-12 rounded-[2rem] border border-slate-200/50 shadow-xl shadow-slate-200/50 space-y-6">
                     <div className="flex items-center gap-3">
-                       <span className="px-2 py-1 bg-primary/10 text-primary text-[8px] font-black uppercase tracking-widest rounded">Module {activeLessonIdx + 1}</span>
-                       <h2 className="text-3xl font-black text-slate-900 tracking-tight">{currentLesson?.title}</h2>
+                       <span className="px-3 py-1.5 bg-gradient-to-r from-primary to-primary-600 text-white text-[9px] font-black uppercase tracking-widest rounded-xl shadow-lg shadow-primary/30">Module {activeLessonIdx + 1}</span>
+                       <h2 className="text-2xl lg:text-3xl font-black text-slate-900 tracking-tight">{currentLesson?.title}</h2>
                     </div>
-                    <p className="text-slate-500 text-sm font-medium leading-relaxed max-w-3xl">
+                    <p className="text-slate-500 text-sm lg:text-base font-medium leading-relaxed max-w-3xl">
                       {currentLesson?.description || "In this module, we explore the core functional principles and strategic frameworks essential for academic mastery."}
                     </p>
                     
-                    <div className="flex items-center justify-between pt-6 border-t border-slate-100">
-                        <div className="flex items-center gap-4">
+                    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-100">
+                        <div className="flex items-center gap-3">
                             {currentLesson?.pdfUrl && (
                                 <a 
                                  href={currentLesson.pdfUrl.startsWith('http') 
@@ -267,7 +267,7 @@ export default function CoursePlayer() {
                                  }
                                  target="_blank"
                                  rel="noopener noreferrer"
-                                 className="flex items-center gap-2 px-4 py-2 bg-emerald-50 text-emerald-600 rounded-lg text-[9px] font-black uppercase tracking-widest border border-emerald-100"
+                                 className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-emerald-50 to-emerald-100 text-emerald-600 rounded-xl text-[9px] font-black uppercase tracking-widest border border-emerald-200 hover:shadow-lg hover:shadow-emerald-200/50 transition-all"
                                 >
                                     <Download className="w-3.5 h-3.5" /> PDF Materials
                                 </a>
@@ -275,7 +275,7 @@ export default function CoursePlayer() {
                         </div>
                         <button 
                          onClick={() => completeStage("video")}
-                         className="px-8 py-3 bg-slate-900 text-white rounded-xl text-[10px] font-black uppercase tracking-[0.15em] hover:bg-primary transition-all flex items-center gap-2"
+                         className="w-full sm:w-auto px-6 lg:px-8 py-3 bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-xl text-[9px] lg:text-[10px] font-black uppercase tracking-[0.15em] hover:from-primary hover:to-primary-600 transition-all flex items-center justify-center gap-2 shadow-xl shadow-slate-900/20 hover:shadow-primary/30"
                         >
                           Complete Lecture <ChevronRight className="w-4 h-4" />
                         </button>
@@ -289,18 +289,18 @@ export default function CoursePlayer() {
                   key="text"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="bg-white rounded-[2rem] border border-slate-200 shadow-sm p-10 md:p-16"
+                  className="bg-white/80 backdrop-blur-xl rounded-[2rem] border border-slate-200/50 shadow-xl shadow-slate-200/50 p-6 lg:p-10 md:p-16"
                 >
-                  <div className="max-w-3xl mx-auto space-y-8">
-                    <div className="flex items-center gap-4 mb-8">
-                       <div className="w-12 h-12 bg-primary/5 rounded-xl flex items-center justify-center text-primary">
-                         <FileText className="w-6 h-6" />
+                  <div className="max-w-3xl mx-auto space-y-6 lg:space-y-8">
+                    <div className="flex items-center gap-4 mb-6 lg:mb-8">
+                       <div className="w-12 h-12 lg:w-14 lg:h-14 bg-gradient-to-br from-primary/5 to-primary/10 rounded-xl flex items-center justify-center text-primary border border-primary/20">
+                         <FileText className="w-6 h-6 lg:w-7 lg:h-7" />
                        </div>
-                       <h3 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Lecture <span className="text-primary italic">Notes</span></h3>
+                       <h3 className="text-xl lg:text-2xl font-black text-slate-900 uppercase tracking-tight">Lecture <span className="text-primary italic">Notes</span></h3>
                     </div>
                     
                     <div 
-                      className="prose prose-slate max-w-none prose-p:text-slate-600 prose-p:leading-relaxed prose-strong:text-slate-900"
+                      className="prose prose-slate max-w-none prose-p:text-slate-600 prose-p:leading-relaxed prose-strong:text-slate-900 prose-headings:text-slate-900"
                       dangerouslySetInnerHTML={{ 
                         __html: currentLesson.textContent?.includes('<') 
                           ? currentLesson.textContent 
@@ -308,10 +308,10 @@ export default function CoursePlayer() {
                       }} 
                     />
 
-                    <div className="pt-12 mt-12 border-t border-slate-100 flex justify-end">
+                    <div className="pt-8 lg:pt-12 mt-8 lg:mt-12 border-t border-slate-100 flex justify-end">
                        <button 
                         onClick={() => completeStage("text")}
-                        className="px-10 py-4 bg-primary text-white rounded-xl text-[10px] font-black uppercase tracking-[0.2em] shadow-lg shadow-primary/20 transition-all hover:scale-105"
+                        className="px-8 lg:px-10 py-3 lg:py-4 bg-gradient-to-r from-primary to-primary-600 text-white rounded-xl text-[9px] lg:text-[10px] font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/30 transition-all hover:shadow-2xl hover:shadow-primary/40 hover:scale-105"
                        >
                          Next Step: {currentLesson.assignment ? "Practical Task" : quizzes.length > 0 ? "Quiz" : "Next Lesson"}
                        </button>
@@ -325,35 +325,35 @@ export default function CoursePlayer() {
                   key="assignment"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="bg-white rounded-[2rem] border border-slate-200 shadow-sm p-12 md:p-20"
+                  className="bg-white/80 backdrop-blur-xl rounded-[2rem] border border-slate-200/50 shadow-xl shadow-slate-200/50 p-8 lg:p-12 md:p-20"
                 >
                    <div className="max-w-2xl mx-auto">
-                     <div className="flex items-center gap-5 mb-10">
-                        <div className="w-16 h-16 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-500 border border-amber-100">
-                          <Award className="w-8 h-8" />
+                     <div className="flex items-center gap-4 lg:gap-5 mb-8 lg:mb-10">
+                        <div className="w-14 h-14 lg:w-16 lg:h-16 bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl flex items-center justify-center text-amber-500 border border-amber-200 shadow-lg">
+                          <Award className="w-7 h-7 lg:w-8 lg:h-8" />
                         </div>
                         <div>
-                          <h3 className="text-3xl font-black text-slate-900 uppercase tracking-tight">Practical <span className="text-amber-500 italic">Task</span></h3>
-                          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Application of core concepts</p>
+                          <h3 className="text-2xl lg:text-3xl font-black text-slate-900 uppercase tracking-tight">Practical <span className="text-amber-500 italic">Task</span></h3>
+                          <p className="text-[9px] lg:text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Application of core concepts</p>
                         </div>
                      </div>
 
-                     <div className="bg-slate-50 p-8 rounded-2xl border border-slate-200 mb-10">
-                        <h4 className="text-lg font-black text-slate-900 mb-3">{currentLesson.assignment.title}</h4>
-                        <p className="text-slate-600 text-sm font-medium leading-relaxed">{currentLesson.assignment.description}</p>
+                     <div className="bg-gradient-to-br from-slate-50 to-slate-100 p-6 lg:p-8 rounded-2xl border border-slate-200 mb-8 lg:mb-10 shadow-sm">
+                        <h4 className="text-base lg:text-lg font-black text-slate-900 mb-3">{currentLesson.assignment.title}</h4>
+                        <p className="text-slate-600 text-sm lg:text-base font-medium leading-relaxed">{currentLesson.assignment.description}</p>
                      </div>
 
-                     <div className="border-2 border-dashed border-slate-200 rounded-3xl p-16 flex flex-col items-center text-center gap-6 group hover:border-primary/30 transition-all cursor-pointer">
-                        <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-300 group-hover:text-primary transition-all">
-                          <Download className="w-8 h-8 rotate-180" />
+                     <div className="border-2 border-dashed border-slate-200 rounded-3xl p-8 lg:p-16 flex flex-col items-center text-center gap-4 lg:gap-6 group hover:border-primary/30 hover:bg-primary/5 transition-all cursor-pointer">
+                        <div className="w-14 h-14 lg:w-16 lg:h-16 bg-gradient-to-br from-slate-50 to-slate-100 rounded-2xl flex items-center justify-center text-slate-300 group-hover:text-primary group-hover:scale-110 transition-all">
+                          <Download className="w-7 h-7 lg:w-8 lg:h-8 rotate-180" />
                         </div>
                         <div>
-                           <p className="text-lg font-black text-slate-900 mb-1">Submit Your Solution</p>
-                           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">PDF, DOCX or ZIP (Max 50MB)</p>
+                           <p className="text-base lg:text-lg font-black text-slate-900 mb-1">Submit Your Solution</p>
+                           <p className="text-[9px] lg:text-[10px] font-bold text-slate-400 uppercase tracking-widest">PDF, DOCX or ZIP (Max 50MB)</p>
                         </div>
                         <button 
                           onClick={() => completeStage("assignment")}
-                          className="px-12 py-4 bg-slate-900 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-primary transition-all shadow-xl shadow-slate-900/10"
+                          className="w-full sm:w-auto px-10 lg:px-12 py-3 lg:py-4 bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-xl text-[9px] lg:text-[10px] font-black uppercase tracking-widest hover:from-primary hover:to-primary-600 transition-all shadow-xl shadow-slate-900/20 hover:shadow-primary/30"
                         >
                           Complete Task
                         </button>
@@ -367,33 +367,33 @@ export default function CoursePlayer() {
                   key="quiz"
                   initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="space-y-8"
+                  className="space-y-6 lg:space-y-8"
                 >
-                  <div className="text-center mb-12">
-                     <h3 className="text-4xl font-black text-slate-900 uppercase tracking-tighter">Academic <span className="text-primary italic">Validation</span></h3>
-                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-2">Neural Benchmarks for Module {activeLessonIdx + 1}</p>
+                  <div className="text-center mb-8 lg:mb-12">
+                     <h3 className="text-3xl lg:text-4xl font-black text-slate-900 uppercase tracking-tighter">Academic <span className="text-primary italic">Validation</span></h3>
+                     <p className="text-[9px] lg:text-[10px] font-black text-slate-400 uppercase tracking-widest mt-2">Neural Benchmarks for Module {activeLessonIdx + 1}</p>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
                     {quizzes.map((quiz) => (
-                      <div key={quiz._id} className="bg-white border border-slate-200 rounded-[2rem] p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                      <div key={quiz._id} className="bg-white/80 backdrop-blur-xl border border-slate-200/50 rounded-[2rem] p-6 lg:p-8 shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:-translate-y-1 transition-all">
                         <div className="flex items-center gap-4 mb-6">
-                          <div className="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center text-slate-900">
-                            <BrainCircuit className="w-6 h-6" />
+                          <div className="w-12 h-12 lg:w-14 lg:h-14 bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl flex items-center justify-center text-slate-900 border border-slate-200">
+                            <BrainCircuit className="w-6 h-6 lg:w-7 lg:h-7" />
                           </div>
                           <div>
-                            <h4 className="text-lg font-black text-slate-900 uppercase tracking-tight">{quiz.title}</h4>
-                            <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Final Assessment</span>
+                            <h4 className="text-base lg:text-lg font-black text-slate-900 uppercase tracking-tight">{quiz.title}</h4>
+                            <span className="text-[8px] lg:text-[9px] font-black text-slate-400 uppercase tracking-widest">Final Assessment</span>
                           </div>
                         </div>
-                        <div className="flex items-center justify-between pt-6 border-t border-slate-100">
-                           <div className="flex items-center gap-4 text-[9px] font-black text-slate-400 uppercase tracking-widest">
-                             <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> 15m</span>
-                             <span className="flex items-center gap-1.5"><CheckCircle className="w-3.5 h-3.5 text-emerald-500" /> Pass: 80%</span>
+                        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-100">
+                           <div className="flex items-center gap-3 lg:gap-4 text-[8px] lg:text-[9px] font-black text-slate-400 uppercase tracking-widest">
+                             <span className="flex items-center gap-1.5"><Clock className="w-3 h-3 lg:w-3.5 lg:h-3.5" /> 15m</span>
+                             <span className="flex items-center gap-1.5"><CheckCircle className="w-3 h-3 lg:w-3.5 lg:h-3.5 text-emerald-500" /> Pass: 80%</span>
                            </div>
                            <Link 
                             href={`/student/quizzes/${quiz._id}`}
-                            className="px-6 py-3 bg-primary text-white rounded-xl text-[9px] font-black uppercase tracking-widest shadow-lg shadow-primary/20 hover:scale-105 transition-all"
+                            className="w-full sm:w-auto px-6 py-2.5 lg:px-6 lg:py-3 bg-gradient-to-r from-primary to-primary-600 text-white rounded-xl text-[9px] font-black uppercase tracking-widest shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/40 hover:scale-105 transition-all text-center"
                            >
                             Start
                            </Link>
@@ -403,7 +403,7 @@ export default function CoursePlayer() {
                     {/* Fallback to advance if quiz is just a placeholder */}
                     <button 
                       onClick={() => completeStage("quiz")}
-                      className="col-span-full py-4 text-slate-400 text-[10px] font-black uppercase tracking-widest hover:text-primary transition-colors"
+                      className="col-span-full py-4 text-slate-400 text-[9px] lg:text-[10px] font-black uppercase tracking-widest hover:text-primary transition-colors"
                     >
                       Skip Assessment & Advance →
                     </button>
@@ -414,21 +414,21 @@ export default function CoursePlayer() {
           </div>
         </div>
 
-        {/* Linear Sidebar */}
+        {/* Enhanced Linear Sidebar */}
         <AnimatePresence>
           {sidebarOpen && (
             <motion.div 
               initial={{ width: 0, opacity: 0 }}
               animate={{ width: 380, opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}
-              className="hidden lg:flex flex-col bg-white border-l border-slate-200 overflow-hidden"
+              className="hidden lg:flex flex-col bg-white/80 backdrop-blur-xl border-l border-slate-200/50 overflow-hidden shadow-xl"
             >
-              <div className="p-8 border-b border-slate-200">
-                 <h3 className="text-[11px] font-black text-slate-900 uppercase tracking-[0.2em] mb-1">Academic Map</h3>
-                 <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest">{lessons.length} Modules in Sequence</p>
+              <div className="p-6 lg:p-8 border-b border-slate-200/50 bg-gradient-to-br from-slate-50 to-white">
+                 <h3 className="text-[10px] lg:text-[11px] font-black text-slate-900 uppercase tracking-[0.2em] mb-1">Academic Map</h3>
+                 <p className="text-[8px] lg:text-[9px] text-slate-400 font-bold uppercase tracking-widest">{lessons.length} Modules in Sequence</p>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
+              <div className="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar">
                  {lessons.map((lesson, i) => {
                    const active = activeLessonIdx === i;
                    const locked = i > completedCount;
@@ -438,26 +438,26 @@ export default function CoursePlayer() {
                       key={i}
                       disabled={locked}
                       onClick={() => { setActiveLessonIdx(i); setActiveTab("video"); }}
-                      className={`w-full text-left p-5 rounded-2xl transition-all border ${
-                        active ? 'bg-slate-900 text-white border-slate-900 shadow-xl' : 
-                        locked ? 'bg-white text-slate-300 border-transparent opacity-50 cursor-not-allowed' : 
-                        'bg-white text-slate-600 border-slate-100 hover:bg-slate-50'
+                      className={`w-full text-left p-4 lg:p-5 rounded-2xl transition-all border ${
+                        active ? 'bg-gradient-to-r from-slate-900 to-slate-800 text-white border-slate-900 shadow-xl shadow-slate-900/20' : 
+                        locked ? 'bg-white/50 text-slate-300 border-transparent opacity-50 cursor-not-allowed' : 
+                        'bg-white/80 text-slate-600 border-slate-200/50 hover:bg-gradient-to-br hover:from-slate-50 hover:to-slate-100 hover:border-slate-300'
                       }`}
                      >
-                       <div className="flex items-start gap-4">
-                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border ${
-                            active ? 'bg-primary border-primary text-white' : 
-                            completed ? 'bg-emerald-50 border-emerald-100 text-emerald-500' : 'bg-slate-50 border-slate-200 text-slate-400'
+                       <div className="flex items-start gap-3 lg:gap-4">
+                          <div className={`w-8 h-8 lg:w-9 lg:h-9 rounded-xl flex items-center justify-center shrink-0 border shadow-sm ${
+                            active ? 'bg-gradient-to-br from-primary to-primary-600 border-primary text-white shadow-lg shadow-primary/30' : 
+                            completed ? 'bg-gradient-to-br from-emerald-50 to-emerald-100 border-emerald-200 text-emerald-500' : 'bg-gradient-to-br from-slate-50 to-slate-100 border-slate-200 text-slate-400'
                           }`}>
-                             {completed ? <CheckCircle className="w-4 h-4" /> : <span className="text-[10px] font-black">{i + 1}</span>}
+                             {completed ? <CheckCircle className="w-4 h-4 lg:w-4.5 lg:h-4.5" /> : <span className="text-[10px] lg:text-[11px] font-black">{i + 1}</span>}
                           </div>
                           <div className="flex-1 min-w-0">
-                             <p className={`text-[11px] font-black uppercase tracking-tight truncate ${active ? 'text-white' : 'text-slate-900'}`}>{lesson.title}</p>
-                             <div className="flex items-center gap-3 mt-1.5">
+                             <p className={`text-[10px] lg:text-[11px] font-black uppercase tracking-tight truncate ${active ? 'text-white' : 'text-slate-900'}`}>{lesson.title}</p>
+                             <div className="flex items-center gap-2 lg:gap-3 mt-1.5">
                                 {locked ? (
-                                  <span className="flex items-center gap-1 text-[8px] font-black uppercase tracking-widest text-slate-300"><Lock className="w-3 h-3" /> Locked</span>
+                                  <span className="flex items-center gap-1 text-[7px] lg:text-[8px] font-black uppercase tracking-widest text-slate-300"><Lock className="w-2.5 h-2.5 lg:w-3 lg:h-3" /> Locked</span>
                                 ) : (
-                                  <span className="flex items-center gap-1 text-[8px] font-black uppercase tracking-widest text-slate-400"><Clock className="w-3 h-3" /> 15 min</span>
+                                  <span className="flex items-center gap-1 text-[7px] lg:text-[8px] font-black uppercase tracking-widest text-slate-400"><Clock className="w-2.5 h-2.5 lg:w-3 lg:h-3" /> 15 min</span>
                                 )}
                              </div>
                           </div>

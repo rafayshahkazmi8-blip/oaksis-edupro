@@ -168,7 +168,7 @@ export default function AdminDashboard() {
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <p className="font-black text-gray-900 mb-1">{course.title}</p>
-                  <p className="text-[10px] font-black text-primary uppercase tracking-widest">{course.instructor?.name || 'EduPro Teacher'}</p>
+                  <p className="text-[10px] font-black text-primary uppercase tracking-widest">{course.instructor?.name || 'OAKSIS Teacher'}</p>
                 </div>
                 <div className="text-right">
                   <p className="font-black text-gray-900 text-lg">PKR {course.price.toLocaleString()}</p>

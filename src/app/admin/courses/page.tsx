@@ -84,17 +84,7 @@ export default function AdminCourses() {
           </h1>
           <p className="text-gray-500 font-medium">{courses.length} total courses in database</p>
         </div>
-        <div className="flex gap-3">
-            <Link href="/teacher/courses/create">
-                <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="flex items-center gap-2 px-6 py-3.5 bg-primary text-white font-black text-[10px] uppercase tracking-widest rounded-xl shadow-xl shadow-primary/20 hover:bg-primary-600 transition-all"
-                >
-                <Plus className="w-4 h-4" /> Create Course
-                </motion.button>
-            </Link>
-        </div>
+
       </motion.div>
 
       {/* Filters */}
@@ -155,7 +145,7 @@ export default function AdminCourses() {
                         <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-primary font-black text-[10px]">
                             {course.instructor?.name?.[0] || 'T'}
                         </div>
-                        <p className="text-sm font-bold text-gray-600">{course.instructor?.name || 'EduPro Teacher'}</p>
+                        <p className="text-sm font-bold text-gray-600">{course.instructor?.name || 'OAKSIS Teacher'}</p>
                     </div>
                   </td>
                   <td className="px-8 py-6">

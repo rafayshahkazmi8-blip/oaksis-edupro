@@ -43,7 +43,7 @@ export default function CertificatesPage() {
   return (
     <div className="space-y-12 pb-20">
       {/* Hero Header */}
-      <div className="relative p-12 bg-[#0a0a0b] rounded-[3rem] border border-white/5 overflow-hidden">
+      <div className="relative p-12 bg-gradient-to-br from-primary via-primary-600 to-primary rounded-[3rem] border border-white/10 overflow-hidden">
         <div className="absolute top-0 right-0 w-[40rem] h-full bg-primary/10 blur-[120px] rounded-full translate-x-1/3 pointer-events-none" />
         <div className="relative z-10 max-w-2xl">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 text-primary rounded-lg text-[10px] font-black uppercase tracking-[0.2em] mb-6 border border-primary/20">
@@ -51,7 +51,7 @@ export default function CertificatesPage() {
             <span>Blockchain Verified Credentials</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black text-white mb-6 tracking-tight">
-            Academic <br /><span className="text-primary italic">Distinctions</span>
+            Academic <br /><span className="text-golden italic">Distinctions</span>
           </h1>
           <p className="text-white/40 text-lg font-medium leading-relaxed">
             Every certificate earned on EduPro is a testament to your commitment to excellence. These credentials are institutional-grade and universally verifiable.

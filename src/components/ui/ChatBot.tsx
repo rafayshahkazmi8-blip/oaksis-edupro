@@ -22,7 +22,7 @@ interface Message {
 
 const KNOWLEDGE_BASE: Record<string, { answer: string; quickReplies?: string[]; link?: { text: string; href: string } }> = {
   greeting: {
-    answer: "Welcome to EduPro Academy! 🎓 I'm your virtual assistant. I can help you learn about our courses, pricing, certifications, and how to get started. What would you like to know?",
+    answer: "Welcome to OAKSIS Academy! 🎓 I'm your virtual assistant. I can help you learn about our courses, pricing, certifications, and how to get started. What would you like to know?",
     quickReplies: ["What courses do you offer?", "How much does it cost?", "Tell me about certifications", "How do I sign up?"]
   },
   courses: {
@@ -50,7 +50,7 @@ const KNOWLEDGE_BASE: Record<string, { answer: string; quickReplies?: string[]; 
     link: { text: "Meet Our Trainers", href: "/trainers" }
   },
   features: {
-    answer: "EduPro Academy offers a **premium learning experience**:\n\n📹 **HD Video Lectures** — Learn at your own pace\n📝 **Interactive Quizzes** — Test your knowledge\n📋 **Assignments** — Apply what you've learned\n📊 **Progress Analytics** — Track your trajectory\n🏆 **Verified Certificates** — Prove your skills\n👨‍🏫 **Expert Faculty** — Top 1% instructors\n💬 **Community Support** — Connect with peers",
+    answer: "OAKSIS Academy offers a **premium learning experience**:\n\n📹 **HD Video Lectures** — Learn at your own pace\n📝 **Interactive Quizzes** — Test your knowledge\n📋 **Assignments** — Apply what you've learned\n📊 **Progress Analytics** — Track your trajectory\n🏆 **Verified Certificates** — Prove your skills\n👨‍🏫 **Expert Faculty** — Top 1% instructors\n💬 **Community Support** — Connect with peers",
     quickReplies: ["How much does it cost?", "How do I sign up?", "What courses do you offer?"]
   },
   refund: {
@@ -58,7 +58,7 @@ const KNOWLEDGE_BASE: Record<string, { answer: string; quickReplies?: string[]; 
     quickReplies: ["How do I sign up?", "What courses do you offer?", "Contact support"]
   },
   contact: {
-    answer: "You can reach us through multiple channels:\n\n📧 **Email**: support@edupro.academy\n📞 **Phone**: Available Mon-Fri, 9am-5pm\n💬 **Live Chat**: You're using it right now!\n📍 **Office**: Visit our Contact page for directions\n\nWe typically respond within 24 hours.",
+    answer: "You can reach us through multiple channels:\n\n📧 **Email**: support@oaksis.academy\n📞 **Phone**: Available Mon-Fri, 9am-5pm\n💬 **Live Chat**: You're using it right now!\n📍 **Office**: Visit our Contact page for directions\n\nWe typically respond within 24 hours.",
     quickReplies: ["What courses do you offer?", "How do I sign up?"],
     link: { text: "Contact Us", href: "/contact" }
   },
@@ -224,7 +224,7 @@ export default function ChatBot() {
                   <GraduationCap className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-white font-black text-sm">EduPro Assistant</h3>
+                  <h3 className="text-white font-black text-sm">OAKSIS Assistant</h3>
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
                     <span className="text-white/70 text-[9px] font-bold uppercase tracking-widest">Online · Instant Reply</span>
@@ -254,7 +254,7 @@ export default function ChatBot() {
                         <div className="w-5 h-5 bg-primary/10 rounded-md flex items-center justify-center">
                           <Bot className="w-3 h-3 text-primary" />
                         </div>
-                        <span className="text-[8px] font-black text-gray-400 uppercase tracking-widest">EduPro AI</span>
+                        <span className="text-[8px] font-black text-gray-400 uppercase tracking-widest">OAKSIS AI</span>
                       </div>
                     )}
                     <div className={`px-4 py-3 rounded-2xl text-[13px] leading-relaxed ${
@@ -345,7 +345,7 @@ export default function ChatBot() {
                 </button>
               </div>
               <p className="text-center text-[8px] font-bold text-gray-300 uppercase tracking-widest mt-2">
-                Powered by EduPro Intelligence
+                Powered by OAKSIS Intelligence
               </p>
             </div>
           </motion.div>

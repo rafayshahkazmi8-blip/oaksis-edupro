@@ -39,24 +39,32 @@ export default function FacultyListing() {
   });
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20 overflow-hidden bg-gray-50">
-        <div className="absolute inset-0 bg-box-pattern opacity-[0.03]" />
+    <div className="min-h-screen bg-primary-50">
+      {/* Hero Section with Video Background */}
+      <section className="relative pt-32 pb-20 overflow-hidden bg-primary-900">
+        <video
+          src="/video_f17a7e97501e.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-primary-900/90" />
         <div className="container mx-auto px-6 relative z-10">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="max-w-3xl"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-full text-[10px] font-black uppercase tracking-widest mb-6 border border-primary/20">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-golden/20 text-golden rounded-full text-[10px] font-black uppercase tracking-widest mb-6 border border-golden/30">
               <Sparkles className="w-4 h-4" />
               Elite Academic Council
             </div>
-            <h1 className="text-5xl md:text-7xl font-black text-gray-900 tracking-tight leading-[0.9] uppercase mb-8">
-              Learn from the <span className="text-primary italic">World's Best</span> Educators.
+            <h1 className="text-5xl md:text-7xl font-black text-white tracking-tight leading-[0.9] uppercase mb-8">
+              Learn from the <span className="text-golden italic">World's Best</span> Educators.
             </h1>
-            <p className="text-gray-500 text-lg font-medium leading-relaxed max-w-xl">
+            <p className="text-gray-300 text-lg font-medium leading-relaxed max-w-xl">
               Connect with verified industry experts, world-renowned researchers, and elite faculty members dedicated to your success.
             </p>
           </motion.div>
@@ -98,12 +106,12 @@ export default function FacultyListing() {
       </section>
 
       {/* Grid Listing */}
-      <section className="py-20">
+      <section className="py-20 bg-primary-50">
         <div className="container mx-auto px-6">
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[1,2,3,4,5,6].map(i => (
-                <div key={i} className="aspect-[4/5] bg-gray-50 rounded-[2.5rem] animate-pulse" />
+                <div key={i} className="aspect-[4/5] bg-primary-900/20 rounded-[2.5rem] animate-pulse" />
               ))}
             </div>
           ) : (
@@ -115,7 +123,7 @@ export default function FacultyListing() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
-                  className="group relative bg-white rounded-[2.5rem] border border-gray-100 overflow-hidden hover:shadow-2xl hover:shadow-primary/5 transition-all duration-500"
+                  className="group relative bg-primary-900/20 rounded-[2.5rem] border border-primary-700/30 overflow-hidden hover:shadow-2xl hover:shadow-golden/10 transition-all duration-500"
                 >
                   <div className="aspect-[4/5] relative overflow-hidden">
                     <img 
@@ -123,11 +131,11 @@ export default function FacultyListing() {
                       className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110" 
                       alt={t.name}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-primary-900/90 via-primary-900/20 to-transparent" />
                     
                     <div className="absolute bottom-8 left-8 right-8">
                       <div className="flex items-center gap-2 mb-3">
-                         <div className="px-3 py-1 bg-primary text-white rounded-full text-[8px] font-black uppercase tracking-widest">
+                         <div className="px-3 py-1 bg-golden text-white rounded-full text-[8px] font-black uppercase tracking-widest">
                            {t.specialization}
                          </div>
                          <div className="flex items-center gap-1 text-amber-400">

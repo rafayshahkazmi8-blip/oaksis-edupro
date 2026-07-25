@@ -58,13 +58,9 @@ export const DashboardNavbar = () => {
         {/* Main navbar */}
         <div className="flex items-center justify-between h-16">
           {/* Left - Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center shadow-lg shadow-primary/20 group-hover:scale-105 transition-transform">
-              <span className="text-white font-black text-lg">E</span>
-            </div>
-            <div className="hidden sm:block leading-none">
-              <span className="font-black text-sm text-gray-900">EduPro</span>
-              <span className="block text-[8px] font-bold uppercase tracking-widest text-primary/60 mt-0.5">Portal</span>
+          <Link href="/" className="flex items-center">
+            <div className="w-40 h-10 rounded-lg flex items-center justify-center overflow-hidden">
+              <span className="text-2xl font-black tracking-tighter text-primary">OAKSIS</span>
             </div>
           </Link>
 
@@ -75,7 +71,7 @@ export const DashboardNavbar = () => {
               return (
                 <Link key={href} href={href}>
                   <motion.div
-                    whileHover={{ scale: 1.05 }}
+                    whileHover={{ scale: 1.05, y: -2 }}
                     whileTap={{ scale: 0.95 }}
                     className={`flex items-center gap-2 px-3.5 py-2 rounded-lg transition-all group ${
                       active
@@ -83,7 +79,12 @@ export const DashboardNavbar = () => {
                         : 'text-gray-600 hover:bg-gray-100 hover:text-primary'
                     }`}
                   >
-                    <Icon className="w-4.5 h-4.5" />
+                    <motion.div
+                      whileHover={{ rotate: 10 }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                    >
+                      <Icon className="w-4.5 h-4.5" />
+                    </motion.div>
                     <span className="text-xs font-bold uppercase tracking-wider hidden lg:inline">{label}</span>
                     {active && (
                       <motion.div
@@ -113,13 +114,17 @@ export const DashboardNavbar = () => {
                   onClick={() => { setProfileOpen(!profileOpen); setNotifOpen(false); }}
                   className={`flex items-center gap-2 px-3 py-2 text-sm font-bold rounded-lg transition-all group ${profileOpen ? 'bg-primary/10 text-primary' : 'text-gray-900 hover:bg-primary-50'}`}
                 >
-                  <div className="w-8 h-8 bg-gradient-to-br from-primary to-primary-600 rounded-full flex items-center justify-center text-white font-black text-xs">
+                  <motion.div
+                    whileHover={{ rotate: 10, scale: 1.1 }}
+                    whileTap={{ scale: 0.9 }}
+                    className="w-8 h-8 bg-gradient-to-br from-primary to-primary-600 rounded-full flex items-center justify-center text-white font-black text-xs shadow-lg shadow-primary/20"
+                  >
                     {initials}
-                  </div>
+                  </motion.div>
                   <span className="hidden sm:inline">{displayName.split(' ')[0]}</span>
                   <motion.div
                     animate={{ rotate: profileOpen ? 180 : 0 }}
-                    transition={{ duration: 0.2 }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
                   >
                     <Menu className="w-3.5 h-3.5 opacity-30" />
                   </motion.div>
@@ -139,19 +144,31 @@ export const DashboardNavbar = () => {
                       <p className="text-xs font-black text-gray-900 truncate">{dbUser?.email || "N/A"}</p>
                     </div>
                     <div className="p-2">
-                      <Link href="/student/profile" className="flex items-center gap-3 px-4 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-gray-600 hover:bg-primary/10 hover:text-primary transition-all">
-                        <User className="w-4 h-4" /> My Profile
-                      </Link>
-                      <Link href="/student/profile" className="flex items-center gap-3 px-4 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-gray-600 hover:bg-primary/10 hover:text-primary transition-all">
-                        <Settings className="w-4 h-4" /> Account Settings
-                      </Link>
+                      <motion.div
+                        whileHover={{ x: 4 }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        <Link href="/student/profile" className="flex items-center gap-3 px-4 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-gray-600 hover:bg-primary/10 hover:text-primary transition-all">
+                          <User className="w-4 h-4" /> My Profile
+                        </Link>
+                      </motion.div>
+                      <motion.div
+                        whileHover={{ x: 4 }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        <Link href="/student/profile" className="flex items-center gap-3 px-4 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-gray-600 hover:bg-primary/10 hover:text-primary transition-all">
+                          <Settings className="w-4 h-4" /> Account Settings
+                        </Link>
+                      </motion.div>
                       <div className="h-px bg-gray-50 my-2 mx-2" />
-                      <button 
+                      <motion.button
+                        whileHover={{ x: 4, scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
                         onClick={handleLogout}
                         className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-rose-500 hover:bg-rose-50 transition-all text-left"
                       >
                         <LogOut className="w-4 h-4" /> Decommission Session
-                      </button>
+                      </motion.button>
                     </div>
                   </motion.div>
                 )}
@@ -159,12 +176,19 @@ export const DashboardNavbar = () => {
             </div>
 
             {/* Mobile Menu Toggle */}
-            <button
+            <motion.button
+              whileHover={{ scale: 1.1, rotate: 90 }}
+              whileTap={{ scale: 0.9 }}
               onClick={() => setMobileOpen(!mobileOpen)}
               className="md:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
             >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+              <motion.div
+                animate={{ rotate: mobileOpen ? 90 : 0 }}
+                transition={{ duration: 0.3, ease: "easeInOut" }}
+              >
+                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </motion.div>
+            </motion.button>
           </div>
         </div>
 
@@ -181,19 +205,24 @@ export const DashboardNavbar = () => {
                 {navItems.map(({ label, href, icon: Icon }) => {
                   const active = isActive(href);
                   return (
-                    <Link
-                      key={href}
-                      href={href}
-                      onClick={() => setMobileOpen(false)}
-                      className={`flex flex-col items-center gap-2 p-3 rounded-lg transition-all ${
-                        active
-                          ? 'bg-primary text-white'
-                          : 'text-gray-600 hover:bg-primary-50'
-                      }`}
+                    <motion.div
+                      whileHover={{ scale: 1.1, y: -4 }}
+                      whileTap={{ scale: 0.9 }}
                     >
-                      <Icon className="w-5 h-5" />
-                      <span className="text-[10px] font-bold">{label}</span>
-                    </Link>
+                      <Link
+                        key={href}
+                        href={href}
+                        onClick={() => setMobileOpen(false)}
+                        className={`flex flex-col items-center gap-2 p-3 rounded-lg transition-all ${
+                          active
+                            ? 'bg-primary text-white'
+                            : 'text-gray-600 hover:bg-primary-50'
+                        }`}
+                      >
+                        <Icon className="w-5 h-5" />
+                        <span className="text-[10px] font-bold">{label}</span>
+                      </Link>
+                    </motion.div>
                   );
                 })}
               </div>

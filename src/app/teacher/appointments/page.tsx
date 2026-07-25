@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { 
   Calendar, Clock, Video, CheckCircle, XCircle, 
-  Plus, Loader2, Sparkles, User, AlertCircle
+  Plus, Loader2, Sparkles, User, AlertCircle, X, MessageSquare
 } from "lucide-react";
 import SlideOverlay from "@/components/ui/SlideOverlay";
 import VirtualClassroom from "@/components/ui/VirtualClassroom";
@@ -17,6 +17,12 @@ export default function TeacherAppointments() {
   const [showSlots, setShowSlots] = useState(false);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [activeSession, setActiveSession] = useState<any>(null);
+
+  // Decline reason modal state
+  const [declineModalOpen, setDeclineModalOpen] = useState(false);
+  const [declineTarget, setDeclineTarget] = useState<any>(null);
+  const [declineReason, setDeclineReason] = useState("");
+  const [declineLoading, setDeclineLoading] = useState(false);
 
   useEffect(() => {
     fetchAppointments();
@@ -35,11 +41,14 @@ export default function TeacherAppointments() {
     }
   };
 
-  const handleStatusUpdate = async (id: string, status: "confirmed" | "cancelled") => {
+  const handleStatusUpdate = async (id: string, status: "confirmed" | "cancelled", rejectionReason?: string) => {
     const toastId = toast.loading(`${status === "confirmed" ? "Accepting" : "Declining"} appointment...`);
     try {
       setActionLoading(id);
-      const res = await api.patch(`/appointments/${id}/status`, { status });
+      const res = await api.patch(`/appointments/${id}/status`, { 
+        status,
+        ...(rejectionReason ? { rejectionReason } : {})
+      });
       setAppointments(prev => prev.map(a => a._id === id ? res.data : a));
       toast.success(`Appointment ${status === "confirmed" ? "accepted" : "declined"}.`, { id: toastId });
     } catch (err) {
@@ -49,6 +58,27 @@ export default function TeacherAppointments() {
     }
   };
 
+  // Open decline modal
+  const openDeclineModal = (req: any) => {
+    setDeclineTarget(req);
+    setDeclineReason("");
+    setDeclineModalOpen(true);
+  };
+
+  // Submit decline with reason
+  const submitDecline = async () => {
+    if (!declineReason.trim()) {
+      toast.error("Please provide a reason for declining.");
+      return;
+    }
+    setDeclineLoading(true);
+    await handleStatusUpdate(declineTarget._id, "cancelled", declineReason.trim());
+    setDeclineLoading(false);
+    setDeclineModalOpen(false);
+    setDeclineTarget(null);
+    setDeclineReason("");
+  };
+
   const pending = appointments.filter(a => a.status === "pending");
   const confirmed = appointments.filter(a => a.status === "confirmed");
   const past = appointments.filter(a => a.status === "completed" || a.status === "cancelled");
@@ -56,6 +86,26 @@ export default function TeacherAppointments() {
   const formatDate = (date: string) => new Date(date).toLocaleDateString("en-US", {
     month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
   });
+
+  // Allow launching 30 minutes before start and up to 2 hours after start
+  const isJoinable = (dateStr: string, durationMin: number = 60) => {
+    const now = new Date();
+    const start = new Date(dateStr);
+    const end = new Date(start.getTime() + durationMin * 60 * 1000);
+    const openWindow = new Date(start.getTime() - 30 * 60 * 1000);
+    return now >= openWindow && now <= end;
+  };
+
+  const getTimeUntil = (dateStr: string) => {
+    const diff = new Date(dateStr).getTime() - Date.now();
+    if (diff <= 0) return null;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    if (days > 0) return `${days}d ${hours}h remaining`;
+    if (hours > 0) return `${hours}h ${mins}m remaining`;
+    return `${mins}m remaining`;
+  };
 
   if (loading) return (
     <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4">
@@ -140,7 +190,7 @@ export default function TeacherAppointments() {
                           {actionLoading === req._id ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle className="w-4 h-4" />} Accept
                         </button>
                         <button 
-                          onClick={() => handleStatusUpdate(req._id, "cancelled")}
+                          onClick={() => openDeclineModal(req)}
                           disabled={actionLoading === req._id}
                           className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 bg-rose-50 text-rose-600 text-[10px] font-black uppercase tracking-widest rounded-lg hover:bg-rose-600 hover:text-white transition-all disabled:opacity-50"
                         >
@@ -182,16 +232,36 @@ export default function TeacherAppointments() {
                           </span>
                         </div>
                       </div>
-                      {apt.meetingLink ? (
-                        <button 
-                          onClick={() => setActiveSession(apt)}
-                          className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-primary text-white text-[10px] font-black uppercase tracking-widest rounded-lg hover:bg-primary-600 shadow-lg shadow-primary/20 transition-all"
+                      <div className="flex flex-col sm:flex-row items-center gap-2">
+                        {apt.meetingLink ? (
+                          isJoinable(apt.date, apt.duration) ? (
+                            <button 
+                              onClick={() => setActiveSession(apt)}
+                              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-primary text-white text-[10px] font-black uppercase tracking-widest rounded-lg hover:bg-primary-600 shadow-lg shadow-primary/20 transition-all"
+                            >
+                              <Video className="w-4 h-4" /> Launch Classroom
+                            </button>
+                          ) : (
+                            <div className="flex flex-col items-center gap-1 px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-100 text-center min-w-[130px]">
+                              <Clock className="w-4 h-4 text-gray-300" />
+                              <p className="text-[8px] font-black uppercase tracking-widest text-gray-400">Opens 30 min before</p>
+                              {getTimeUntil(apt.date) && (
+                                <p className="text-[8px] font-bold text-primary uppercase tracking-widest">{getTimeUntil(apt.date)}</p>
+                              )}
+                            </div>
+                          )
+                        ) : (
+                          <span className="text-[9px] font-black text-gray-300 uppercase tracking-widest">No link yet</span>
+                        )}
+                        {/* Cancel confirmed appointment */}
+                        <button
+                          onClick={() => openDeclineModal(apt)}
+                          disabled={actionLoading === apt._id}
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-rose-50 text-rose-500 text-[10px] font-black uppercase tracking-widest rounded-lg hover:bg-rose-500 hover:text-white transition-all border border-rose-100 disabled:opacity-50"
                         >
-                          <Video className="w-4 h-4" /> Launch Classroom
+                          <XCircle className="w-4 h-4" /> Cancel
                         </button>
-                      ) : (
-                        <span className="text-[9px] font-black text-gray-300 uppercase tracking-widest">No link yet</span>
-                      )}
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -236,6 +306,98 @@ export default function TeacherAppointments() {
         </div>
       )}
 
+      {/* ── Decline Reason Modal ── */}
+      <AnimatePresence>
+        {declineModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+            style={{ backgroundColor: "rgba(0,0,0,0.5)", backdropFilter: "blur(4px)" }}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              transition={{ type: "spring", duration: 0.4 }}
+              className="bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 relative"
+            >
+              {/* Close button */}
+              <button
+                onClick={() => { setDeclineModalOpen(false); setDeclineReason(""); }}
+                className="absolute top-5 right-5 w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
+              >
+                <X className="w-4 h-4 text-gray-500" />
+              </button>
+
+              {/* Icon */}
+              <div className="w-14 h-14 rounded-2xl bg-rose-50 flex items-center justify-center mb-5">
+                <XCircle className="w-7 h-7 text-rose-500" />
+              </div>
+
+              <h2 className="text-lg font-black text-gray-900 uppercase tracking-widest mb-1">Decline Session</h2>
+              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-6">
+                Request from <span className="text-gray-700">{declineTarget?.student?.name || "Student"}</span>
+                {declineTarget?.topic ? ` · ${declineTarget.topic}` : ""}
+              </p>
+
+              {/* Reason input */}
+              <div className="space-y-2 mb-6">
+                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">
+                  <MessageSquare className="w-3.5 h-3.5" /> Reason for Declining
+                </label>
+                <textarea
+                  value={declineReason}
+                  onChange={(e) => setDeclineReason(e.target.value)}
+                  placeholder="e.g. I am unavailable on this date. Please reschedule for next week..."
+                  rows={4}
+                  className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-medium text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-rose-300 focus:border-rose-300 resize-none transition-all"
+                />
+                <p className="text-[9px] text-gray-400 font-bold uppercase tracking-widest">
+                  This reason will be shown to the student.
+                </p>
+              </div>
+
+              {/* Quick reason chips */}
+              <div className="flex flex-wrap gap-2 mb-6">
+                {[
+                  "Schedule conflict",
+                  "Please reschedule",
+                  "Unavailable this day",
+                  "Class already full",
+                ].map((chip) => (
+                  <button
+                    key={chip}
+                    onClick={() => setDeclineReason(chip)}
+                    className="px-3 py-1.5 text-[9px] font-black uppercase tracking-widest rounded-lg border border-gray-200 text-gray-500 hover:border-rose-300 hover:text-rose-600 hover:bg-rose-50 transition-all"
+                  >
+                    {chip}
+                  </button>
+                ))}
+              </div>
+
+              {/* Action buttons */}
+              <div className="flex gap-3">
+                <button
+                  onClick={() => { setDeclineModalOpen(false); setDeclineReason(""); }}
+                  className="flex-1 py-3 border border-gray-100 text-gray-400 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-gray-50 transition-all"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={submitDecline}
+                  disabled={declineLoading || !declineReason.trim()}
+                  className="flex-1 py-3 bg-rose-500 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-rose-600 transition-all shadow-lg shadow-rose-500/20 active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2"
+                >
+                  {declineLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <><XCircle className="w-4 h-4" /> Confirm Decline</>}
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Availability Management Drawer */}
       <SlideOverlay
         isOpen={showSlots}
@@ -270,6 +432,12 @@ export default function TeacherAppointments() {
         onClose={() => setActiveSession(null)}
         meetingLink={activeSession?.meetingLink}
         sessionTitle={activeSession?.topic || "Live Class"}
+        isTeacher={true}
+        onEndSession={async () => {
+          if (!activeSession) return;
+          const res = await api.patch(`/appointments/${activeSession._id}/status`, { status: "completed" });
+          setAppointments(prev => prev.map(a => a._id === activeSession._id ? res.data : a));
+        }}
       />
     </div>
   );

@@ -134,7 +134,15 @@ function BrowseContent() {
           >
             <Link href={`/courses/${course._id}`} className="block flex-1">
               <div className="h-40 bg-gray-50 flex items-center justify-center border-b border-gray-100 relative overflow-hidden">
-                <BookOpen className="w-16 h-16 text-gray-200 group-hover:scale-110 group-hover:text-primary/20 transition-all" />
+                {course.thumbnail ? (
+                  <img 
+                    src={course.thumbnail} 
+                    alt={course.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                ) : (
+                  <BookOpen className="w-16 h-16 text-gray-200 group-hover:scale-110 group-hover:text-primary/20 transition-all" />
+                )}
                 <div className="absolute top-4 right-4 px-3 py-1 bg-white/80 backdrop-blur-md rounded-lg border border-white shadow-sm text-[9px] font-black uppercase tracking-widest text-primary">
                   {course.category}
                 </div>

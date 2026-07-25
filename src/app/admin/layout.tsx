@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { NotificationCenter } from "@/components/ui/NotificationCenter";
+import Loader from "@/components/Loader";
 import {
   GraduationCap,
   LayoutDashboard,
@@ -47,6 +48,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [profileOpen, setProfileOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
 
+  // Apply dashboard theme to body
+  useEffect(() => {
+    document.body.classList.add("dashboard-theme");
+    document.body.style.backgroundColor = '#ffffff';
+    document.body.style.color = '#0f172a';
+    return () => {
+      document.body.classList.remove("dashboard-theme");
+      document.body.style.backgroundColor = '#00140c';
+      document.body.style.color = '#f8fafc';
+    };
+  }, []);
+
   useEffect(() => {
     const isLoginPage = pathname === '/admin/login';
     if (!authLoading && !dbUser && !isLoginPage) {
@@ -75,14 +88,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   // Loading state
   if (authLoading && !isLoginPage) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="flex flex-col items-center gap-4">
-          <Brain className="w-10 h-10 text-primary animate-pulse" />
-          <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">Authenticating Architecture...</p>
-        </div>
-      </div>
-    );
+    return <Loader />;
   }
 
   // Not logged in or not authorized
@@ -108,7 +114,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <GraduationCap className="w-6 h-6 text-white" />
             </div>
             <div className="leading-none">
-              <span className="font-black text-xl text-gray-900">Edu<span className="text-primary">Pro</span></span>
+              <span className="font-black text-xl text-gray-900">OAKSIS</span>
               <span className="block text-[8px] font-bold uppercase tracking-[0.3em] text-primary/40 mt-0.5">Admin Panel</span>
             </div>
           </Link>

@@ -14,11 +14,13 @@ import {
   ArrowRight,
   ChevronDown,
 } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
 
 const NavbarV2 = () => {
+  const { user, dbUser } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const [activeMenu, setActiveMenu] = useState<'courses' | 'categories' | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
@@ -56,6 +58,16 @@ const NavbarV2 = () => {
     },
   ];
 
+  const mainCategories = [
+    { name: 'Mathematics', slug: 'mathematics' },
+    { name: 'Languages', slug: 'languages' },
+    { name: 'Science', slug: 'science' },
+    { name: 'Tech', slug: 'tech' },
+    { name: 'Business', slug: 'business' },
+    { name: 'Arts', slug: 'arts' },
+    { name: 'Social Studies', slug: 'social-studies' },
+  ];
+
   return (
     <>
       <motion.nav
@@ -64,8 +76,8 @@ const NavbarV2 = () => {
         transition={{ duration: 0.6 }}
         className={`fixed top-0 left-0 right-0 z-[999] transition-all duration-500 ${
           scrolled
-            ? 'bg-white/90 backdrop-blur-2xl shadow-2xl shadow-primary/10 border-b border-gray-200/50 py-3'
-            : 'bg-gradient-to-b from-white/80 to-white/40 backdrop-blur-xl border-b border-transparent py-5'
+            ? 'bg-primary-900/90 backdrop-blur-2xl shadow-2xl shadow-primary/20 border-b border-primary-700 py-3'
+            : 'bg-gradient-to-b from-primary-900/90 to-primary-800/80 backdrop-blur-xl border-b border-primary-700 py-4'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -75,13 +87,12 @@ const NavbarV2 = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <Link href="/" className="flex items-center gap-2 group">
-                <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary-600 rounded-lg flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all">
-                  <span className="text-white font-black text-lg">E</span>
-                </div>
-                <span className="text-xl font-black text-gray-900 hidden sm:block group-hover:text-primary transition-colors">
-                  EduPro
-                </span>
+              <Link href="/" className="flex items-center group">
+                <img
+                  src="/logo.png"
+                  alt="OAKSIS Academy"
+                  className="h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                />
               </Link>
             </motion.div>
 
@@ -109,7 +120,7 @@ const NavbarV2 = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 20 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute top-full left-0 right-0 pt-4"
+                      className="absolute top-full left-0 right-0 pt-4 z-50"
                     >
                       <div className="bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-gray-200/50 p-8 w-[900px] grid grid-cols-4 gap-6">
                         {courseCategories.map((cat, idx) => (
@@ -120,8 +131,8 @@ const NavbarV2 = () => {
                             transition={{ delay: idx * 0.05 }}
                             className="group/cat cursor-pointer"
                           >
-                            <div className="flex items-center gap-3 mb-4 p-3 rounded-lg group-hover/cat:bg-primary/5 transition-colors">
-                              <div className="p-2 bg-primary-50 rounded-lg text-primary group-hover/cat:bg-primary group-hover/cat:text-white transition-all">
+                            <div className="flex items-center gap-3 mb-4 p-3 rounded-lg group-hover/cat:bg-golden/5 transition-colors">
+                              <div className="p-2 bg-golden/10 rounded-lg text-golden group-hover/cat:bg-golden group-hover/cat:text-white transition-all">
                                 {cat.icon}
                               </div>
                               <div>
@@ -137,7 +148,7 @@ const NavbarV2 = () => {
                               {cat.courses.map((course) => (
                                 <li key={course}>
                                   <Link
-                                    href={`/courses?search=${course.toLowerCase()}`}
+                                    href={`/megamenu-categories/${cat.title.toLowerCase()}`}
                                     className="text-xs text-gray-600 hover:text-primary font-semibold transition-colors inline-flex items-center gap-1 group/link"
                                   >
                                     {course}
@@ -163,7 +174,7 @@ const NavbarV2 = () => {
                 <motion.div key={item.label} whileHover={{ scale: 1.05 }}>
                   <Link
                     href={item.href}
-                    className="px-4 py-2 text-sm font-bold text-gray-700 hover:text-primary transition-colors"
+                    className="px-4 py-2 text-sm font-bold text-gray-900 hover:text-golden hover:bg-golden/10 transition-colors rounded-lg"
                   >
                     {item.label}
                   </Link>
@@ -178,29 +189,57 @@ const NavbarV2 = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setSearchOpen(!searchOpen)}
-                className="p-2 hover:bg-gray-100 rounded-lg transition-colors text-gray-700 hover:text-primary"
+                className="p-2 text-gray-300 hover:text-golden rounded-lg transition-colors"
               >
                 <Search className="w-5 h-5" />
               </motion.button>
 
               {/* Auth buttons */}
               <div className="hidden sm:flex items-center gap-2">
-                <motion.div whileHover={{ scale: 1.05 }}>
-                  <Link
-                    href="/auth/login"
-                    className="px-4 py-2 text-sm font-bold text-gray-700 hover:text-primary transition-colors"
-                  >
-                    Sign In
-                  </Link>
-                </motion.div>
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <Link
-                    href="/auth/signup"
-                    className="px-5 py-2 text-sm font-bold text-white bg-gradient-to-r from-primary to-primary-600 rounded-lg hover:shadow-lg hover:shadow-primary/40 transition-all"
-                  >
-                    Join Free
-                  </Link>
-                </motion.div>
+                {user ? (
+                  <div className="flex items-center gap-3">
+                    <Link href={`/${dbUser?.role || 'student'}/dashboard`} className="px-4 py-2 text-sm font-bold text-white hover:text-golden hover:bg-golden/10 transition-colors rounded-lg">
+                      Dashboard
+                    </Link>
+                    <Link href={`/${dbUser?.role || 'student'}/profile`} className="relative">
+                      {dbUser?.profilePicture || dbUser?.profileImage ? (
+                        <img 
+                          src={dbUser.profilePicture || dbUser.profileImage} 
+                          alt="Profile" 
+                          className="w-10 h-10 rounded-xl object-cover border-2 border-primary/20 hover:border-primary transition-all"
+                          onError={(e) => {
+                            console.error('NavbarV2 - Image load error:', dbUser?.profilePicture || dbUser?.profileImage);
+                            (e.target as HTMLImageElement).style.display = 'none';
+                            (e.target as HTMLImageElement).nextElementSibling?.classList.remove('hidden');
+                          }}
+                        />
+                      ) : (
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-600 flex items-center justify-center text-white font-black text-sm">
+                          {dbUser?.name?.charAt(0) || user.email?.charAt(0) || 'U'}
+                        </div>
+                      )}
+                    </Link>
+                  </div>
+                ) : (
+                  <>
+                    <motion.div whileHover={{ scale: 1.05 }}>
+                      <Link
+                        href="/auth/login"
+                        className="px-4 py-2 text-sm font-bold text-gray-700 hover:text-primary transition-colors"
+                      >
+                        Sign In
+                      </Link>
+                    </motion.div>
+                    <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                      <Link
+                        href="/auth/signup"
+                        className="px-5 py-2 text-sm font-bold text-white bg-gradient-to-r from-golden to-golden-600 rounded-lg hover:shadow-lg hover:shadow-golden/40 transition-all"
+                      >
+                        Join Free
+                      </Link>
+                    </motion.div>
+                  </>
+                )}
               </div>
 
               {/* Mobile menu button */}
@@ -208,7 +247,7 @@ const NavbarV2 = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsOpen(!isOpen)}
-                className="lg:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors text-gray-700"
+                className="lg:hidden p-2 text-gray-300 hover:text-golden rounded-lg transition-colors"
               >
                 {isOpen ? (
                   <X className="w-6 h-6" />
@@ -260,7 +299,7 @@ const NavbarV2 = () => {
                   >
                     <Link
                       href={`/${item.toLowerCase()}`}
-                      className="block px-4 py-2 text-sm font-bold text-gray-700 hover:text-primary hover:bg-primary/5 rounded-lg transition-all"
+                      className="block px-4 py-2 text-sm font-bold text-white hover:text-golden hover:bg-golden/10 rounded-lg transition-all"
                     >
                       {item}
                     </Link>
@@ -269,13 +308,13 @@ const NavbarV2 = () => {
                 <div className="pt-3 space-y-2 border-t border-gray-200">
                   <Link
                     href="/auth/login"
-                    className="block px-4 py-2 text-sm font-bold text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+                    className="block px-4 py-2 text-sm font-bold text-white hover:bg-gray-100/20 rounded-lg transition-colors"
                   >
                     Sign In
                   </Link>
                   <Link
                     href="/auth/signup"
-                    className="block px-4 py-2 text-sm font-bold text-white bg-primary rounded-lg hover:bg-primary-600 transition-colors"
+                    className="block px-4 py-2 text-sm font-bold text-white bg-golden rounded-lg hover:bg-golden-600 transition-colors"
                   >
                     Join Free
                   </Link>

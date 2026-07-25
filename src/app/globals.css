@@ -4,26 +4,31 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
-  /* Primary Color — Royal Blue #002366 */
-  --color-primary: #002366;
-  --color-primary-50:  #f0f4fb;
-  --color-primary-100: #d9e2f3;
-  --color-primary-200: #b3c5e8;
-  --color-primary-300: #7d9ed5;
-  --color-primary-400: #4a75be;
-  --color-primary-500: #002366;
-  --color-primary-600: #001d56;
-  --color-primary-700: #001745;
-  --color-primary-800: #001033;
-  --color-primary-900: #000a22;
+  /* Primary Color — Green #006633 */
+  --color-primary: #006633;
+  --color-primary-50:  #f0fdf4;
+  --color-primary-100: #dcfce7;
+  --color-primary-200: #bbf7d0;
+  --color-primary-300: #86efac;
+  --color-primary-400: #4ade80;
+  --color-primary-500: #006633;
+  --color-primary-600: #005229;
+  --color-primary-700: #003d1f;
+  --color-primary-800: #002916;
+  --color-primary-900: #00140c;
 
   /* Keep edu-indigo mapped to primary for backward compat */
-  --color-edu-indigo: #002366;
-  --color-edu-indigo-50: #f0f4fb;
-  --color-edu-indigo-100: #d9e2f3;
-  --color-edu-indigo-200: #b3c5e8;
-  --color-edu-indigo-600: #001d56;
-  --color-edu-indigo-700: #001745;
+  --color-edu-indigo: #006633;
+  --color-edu-indigo-50: #f0fdf4;
+  --color-edu-indigo-100: #dcfce7;
+  --color-edu-indigo-200: #bbf7d0;
+  --color-edu-indigo-600: #005229;
+  --color-edu-indigo-700: #003d1f;
+
+  /* Golden Color for hover states */
+  --color-golden: #B8860B;
+  --color-golden-500: #B8860B;
+  --color-golden-600: #996B06;
 
   /* Neutral / Slate */
   --color-edu-slate: #1e293b;
@@ -38,8 +43,8 @@
   --color-edu-slate-800: #1e293b;
   --color-edu-slate-900: #0f172a;
 
-  /* Accent — only used sparingly */
-  --color-edu-accent: #002366;
+  /* Accent */
+  --color-edu-accent: #006633;
   --color-edu-gold:   #c5a059;
 
   --animate-float: float 6s ease-in-out infinite;
@@ -56,8 +61,8 @@
 }
 
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 20px rgba(0, 35, 102, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(0, 35, 102, 0.6); }
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 102, 51, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(0, 102, 51, 0.6); }
 }
 
 @keyframes slide-up {
@@ -76,9 +81,13 @@
   100% { background-position: 0% 50%; }
 }
 
+/* ============================================================
+   DEFAULT: DARK GREEN THEME (Website / Landing Pages)
+   ============================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: #00140c;
+  --foreground: #f8fafc;
   --animate-shimmer: shimmer 2s infinite;
   --animate-glow-pulse: glow-pulse 3s ease-in-out infinite;
   --animate-slide-up: slide-up 0.6s ease-out;
@@ -91,90 +100,642 @@ body {
   overflow-x: hidden;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============================================================
+   GLOBAL DARK GREEN & GOLDEN OVERRIDES (LANDING PAGES ONLY)
+   Excludes any elements inside dashboard routes (.dashboard-theme).
+   ============================================================ */
+
+/* 1. Global Background Conversion */
+body:not(.dashboard-theme) .bg-white, 
+body:not(.dashboard-theme) .bg-primary-50, 
+body:not(.dashboard-theme) .bg-primary-50\/50, 
+body:not(.dashboard-theme) .bg-primary-100, 
+body:not(.dashboard-theme) .bg-primary-100\/50, 
+body:not(.dashboard-theme) .bg-slate-50, 
+body:not(.dashboard-theme) .bg-gray-50, 
+body:not(.dashboard-theme) .bg-slate-100,
+body:not(.dashboard-theme) .bg-gray-100,
+body:not(.dashboard-theme) .from-primary-50,
+body:not(.dashboard-theme) .to-primary-100,
+body:not(.dashboard-theme) .from-primary-200\/20 {
+  background-color: #00140c !important;
+  background-image: none !important;
+  color: #f8fafc !important;
+}
+
+/* Hide bright decorative background blobs (thapay) on dark theme */
+body:not(.dashboard-theme) .blur-3xl,
+body:not(.dashboard-theme) .blur-2xl,
+body:not(.dashboard-theme) .blur-\[120px\] {
+  display: none !important;
+}
+
+/* 2. Global Text Colors Adjustment */
+body:not(.dashboard-theme) .text-black,
+body:not(.dashboard-theme) .text-slate-900, 
+body:not(.dashboard-theme) .text-gray-900, 
+body:not(.dashboard-theme) .text-slate-800, 
+body:not(.dashboard-theme) .text-gray-800, 
+body:not(.dashboard-theme) .text-slate-700, 
+body:not(.dashboard-theme) .text-gray-700, 
+body:not(.dashboard-theme) .text-slate-600, 
+body:not(.dashboard-theme) .text-gray-600, 
+body:not(.dashboard-theme) .text-edu-slate-900, 
+body:not(.dashboard-theme) .text-gray-500 {
+  color: #e2e8f0 !important;
+}
+
+/* Headings adjustment */
+body:not(.dashboard-theme) h1, 
+body:not(.dashboard-theme) h2, 
+body:not(.dashboard-theme) h3, 
+body:not(.dashboard-theme) h4, 
+body:not(.dashboard-theme) h5, 
+body:not(.dashboard-theme) h6 {
+  color: #ffffff !important;
+}
+
+/* Keep golden spans golden */
+body:not(.dashboard-theme) .text-golden {
+  color: #D4AF37 !important;
+}
+
+/* 3. Card Elements Styling (Make cards visible and fix hover patches) */
+body:not(.dashboard-theme) .bg-white.rounded-2xl,
+body:not(.dashboard-theme) .bg-primary-50\/50.border,
+body:not(.dashboard-theme) .bg-white.border,
+body:not(.dashboard-theme) .bg-gray-50.border {
+  background-color: #002212 !important;
+  border-color: #004d26 !important;
+}
+body:not(.dashboard-theme) .hover\:bg-white:hover,
+body:not(.dashboard-theme) .hover\:bg-primary-50:hover,
+body:not(.dashboard-theme) .hover\:bg-primary-50\/50:hover {
+  background-color: #00331a !important;
+  border-color: #006633 !important;
+}
+
+/* 4. Navbar Overlay & Styling */
+body:not(.dashboard-theme) nav.bg-white\/95,
+body:not(.dashboard-theme) nav.bg-gradient-to-b {
+  background-color: #00140c/90 !important;
+  background-image: none !important;
+  border-color: #002916 !important;
+}
+body:not(.dashboard-theme) nav a, 
+body:not(.dashboard-theme) nav button {
+  color: #e2e8f0 !important;
+}
+body:not(.dashboard-theme) nav a:hover, 
+body:not(.dashboard-theme) nav button:hover {
+  color: #D4AF37 !important;
+}
+
+/* 5. Tooltips, Popovers & Search overlays */
+body:not(.dashboard-theme) .fixed.bg-white {
+  background-color: #00140c !important;
+}
+body:not(.dashboard-theme) .fixed.bg-white input {
+  color: #ffffff !important;
+  border-color: #003d1f !important;
+}
+
+/* 6. Form inputs adjustment */
+body:not(.dashboard-theme) input, 
+body:not(.dashboard-theme) textarea, 
+body:not(.dashboard-theme) select {
+  background-color: #002916 !important;
+  color: #ffffff !important;
+  border-color: #003d1f !important;
+}
+body:not(.dashboard-theme) input::placeholder, 
+body:not(.dashboard-theme) textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
 /* ── Custom Patterns ───────────────────────────────────── */
 .bg-box-pattern {
-  background-image: 
-    linear-gradient(to right, rgba(0, 35, 102, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 35, 102, 0.03) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
 .bg-dot-pattern {
-  background-image: radial-gradient(rgba(0, 35, 102, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(212, 175, 55, 0.1) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 /* ── Nav ───────────────────────────────────────────────── */
 .glass-nav {
-  @apply sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-primary-100;
+  @apply sticky top-0 z-50 bg-primary-900/80 backdrop-blur-2xl border-b border-primary-800;
 }
 
 /* ── Buttons ───────────────────────────────────────────── */
 .btn-primary {
   @apply px-8 py-4 bg-primary text-white rounded-xl font-bold
-         hover:bg-primary-600 transition-all active:scale-95
-         shadow-lg shadow-primary/20;
+         hover:bg-primary-600 transition-all duration-300 active:scale-95
+         shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30;
 }
 
 .btn-secondary {
-  @apply px-8 py-4 bg-white text-primary border-2 border-primary/20
-         rounded-xl font-bold hover:bg-primary-50 transition-all active:scale-95;
+  @apply px-8 py-4 bg-white/10 text-white border-2 border-white/20
+         rounded-xl font-bold hover:bg-white/20 hover:border-white/30
+         transition-all duration-300 active:scale-95;
 }
 
 /* ── Layout helpers ────────────────────────────────────── */
 .section-container {
-  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28;
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-28;
 }
 
 /* ── Typography ────────────────────────────────────────── */
 .heading-h1 {
   @apply font-display text-5xl md:text-7xl font-black tracking-tight
-         text-primary leading-[1.1];
+         text-white leading-[1.1];
 }
 
 .heading-h2 {
-  @apply font-display text-3xl md:text-5xl font-black tracking-tight text-primary;
+  @apply font-display text-3xl md:text-5xl font-black tracking-tight text-white;
 }
 
 .heading-h3 {
-  @apply font-display text-xl md:text-2xl font-black text-primary;
+  @apply font-display text-xl md:text-2xl font-black text-white;
 }
 
 /* ── Cards ─────────────────────────────────────────────── */
 .card-premium {
-  @apply bg-white border border-edu-slate-100 rounded-2xl shadow-sm
-         hover:shadow-xl hover:-translate-y-1.5 transition-all duration-500;
+  @apply bg-primary-900/50 border border-primary-800 rounded-2xl shadow-sm
+         hover:shadow-xl hover:-translate-y-1.5 hover:border-golden/30
+         transition-all duration-500 ease-out;
 }
 
-/* ── Text gradient (primary only) ─────────────────────── */
+/* ── Text gradient ─────────────────────────────────────── */
 .text-gradient {
   @apply bg-clip-text text-transparent
-         bg-gradient-to-r from-primary to-primary-400;
+         bg-gradient-to-r from-white to-primary-300;
 }
 
 /* ── Section background tint ───────────────────────────── */
 .bg-primary-tint {
-  background-color: rgba(0, 35, 102, 0.02);
+  background-color: rgba(0, 102, 51, 0.05);
 }
 
-/* ── Tag / badge pill ──────────────────────────────────── */
+/* ── Spacing utilities ─────────────────────────────────── */
+.gap-tight   { gap: 0.5rem; }
+.gap-normal  { gap: 1rem; }
+.gap-relaxed { gap: 1.5rem; }
+.gap-loose   { gap: 2rem; }
+
+/* ── Containers ────────────────────────────────────────── */
+.container-narrow { @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8; }
+.container-wide   { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+
+/* ── Text wrap ─────────────────────────────────────────── */
+.text-balance { text-wrap: balance; }
+.text-pretty  { text-wrap: pretty; }
+
+/* ── Badge ─────────────────────────────────────────────── */
 .badge-primary {
   @apply inline-flex items-center gap-2 px-4 py-1.5
-         bg-primary-50 text-primary border border-primary-100
-         rounded-full text-[10px] font-black uppercase tracking-widest;
+         bg-golden/20 text-golden border border-golden/30
+         rounded-full text-[10px] font-black uppercase tracking-widest
+         hover:bg-golden/30 hover:border-golden/50 transition-all duration-300;
 }
 
-/* Custom scrollbar for SlideOver */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 5px;
-}
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
+/* ── Custom scrollbar ──────────────────────────────────── */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(0, 35, 102, 0.1);
-  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 35, 102, 0.2);
+  background: rgba(212, 175, 55, 0.25);
+}
+
+/* ── Hide scrollbar ────────────────────────────────────── */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Focus visible ─────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--color-golden);
+  outline-offset: 2px;
+}
+
+/* ── Selection ─────────────────────────────────────────── */
+::selection {
+  background-color: var(--color-primary-700);
+  color: var(--color-golden-500);
+}
+
+/* ── Link hover ────────────────────────────────────────── */
+a {
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* ============================================================
+   DASHBOARD THEME — applied via body.dashboard-theme
+   Set dynamically in student/teacher/admin layout.tsx
+   White bg, simple green, clean light UI.
+   ============================================================ */
+
+body.dashboard-theme {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+body.dashboard-theme {
+  --background: #ffffff;
+  --foreground: #0f172a;
+}
+
+/* Restore proper surface backgrounds (don't force everything to white) */
+body.dashboard-theme .bg-white { background-color: #ffffff !important; }
+body.dashboard-theme .bg-slate-50 { background-color: #f8fafc !important; }
+body.dashboard-theme .bg-gray-50 { background-color: #f9fafb !important; }
+body.dashboard-theme .bg-slate-100 { background-color: #f1f5f9 !important; }
+body.dashboard-theme .bg-gray-100 { background-color: #f3f4f6 !important; }
+body.dashboard-theme main,
+body.dashboard-theme section,
+body.dashboard-theme aside {
+  background-color: transparent !important;
+}
+
+/* Text shades */
+body.dashboard-theme .text-slate-900,
+body.dashboard-theme .text-gray-900 { color: #0f172a !important; }
+body.dashboard-theme .text-slate-800,
+body.dashboard-theme .text-gray-800 { color: #1e293b !important; }
+body.dashboard-theme .text-slate-700,
+body.dashboard-theme .text-gray-700 { color: #334155 !important; }
+body.dashboard-theme .text-slate-600,
+body.dashboard-theme .text-gray-600 { color: #475569 !important; }
+body.dashboard-theme .text-slate-500,
+body.dashboard-theme .text-gray-500 { color: #64748b !important; }
+body.dashboard-theme .text-slate-400,
+body.dashboard-theme .text-gray-400 { color: #94a3b8 !important; }
+body.dashboard-theme .text-edu-slate-900 { color: #0f172a !important; }
+
+/* Remove aggressive text overrides. Only override default text colors if needed */
+/* Let Tailwind classes like text-white on paragraphs work normally */
+
+/* Green primary accents */
+body.dashboard-theme .text-primary  { color: #006633 !important; }
+body.dashboard-theme .bg-primary    { background-color: #006633 !important; color: #ffffff !important; }
+body.dashboard-theme .bg-primary-50 { background-color: #f0fdf4 !important; }
+body.dashboard-theme .bg-primary-100 { background-color: #dcfce7 !important; }
+body.dashboard-theme .border-primary { border-color: #006633 !important; }
+body.dashboard-theme .border-primary-100 { border-color: #dcfce7 !important; }
+
+/* Nav / Header → white */
+body.dashboard-theme .sticky.top-0,
+body.dashboard-theme header {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+body.dashboard-theme .sticky.top-0 *,
+body.dashboard-theme header * { color: #0f172a !important; }
+body.dashboard-theme .sticky.top-0 svg,
+body.dashboard-theme header svg { stroke: #0f172a !important; }
+
+/* Buttons */
+body.dashboard-theme .btn-primary {
+  background-color: #006633 !important;
+  color: #ffffff !important;
+}
+body.dashboard-theme .btn-secondary {
+  background-color: #ffffff !important;
+  color: #006633 !important;
+  border-color: rgba(0, 102, 51, 0.2) !important;
+}
+
+/* Cards */
+body.dashboard-theme .card-premium {
+  background-color: #ffffff !important;
+  border-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+/* Badge */
+body.dashboard-theme .badge-primary {
+  background-color: #f0fdf4 !important;
+  color: #006633 !important;
+  border-color: #dcfce7 !important;
+}
+
+/* Text gradient */
+body.dashboard-theme .text-gradient {
+  background-image: linear-gradient(to right, #006633, #4ade80) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+/* Patterns */
+body.dashboard-theme .bg-box-pattern {
+  background-image:
+    linear-gradient(to right, rgba(0, 102, 51, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 102, 51, 0.03) 1px, transparent 1px) !important;
+  background-size: 40px 40px !important;
+}
+body.dashboard-theme .bg-dot-pattern {
+  background-image: radial-gradient(rgba(0, 102, 51, 0.08) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+}
+
+/* Glass nav */
+body.dashboard-theme .glass-nav {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-bottom-color: rgba(0, 102, 51, 0.1) !important;
+}
+
+/* Heading helpers */
+body.dashboard-theme .heading-h1,
+body.dashboard-theme .heading-h2,
+body.dashboard-theme .heading-h3 { color: #006633 !important; }
+
+/* Scrollbar */
+body.dashboard-theme .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 102, 51, 0.15) !important;
+}
+body.dashboard-theme .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 102, 51, 0.3) !important;
+}
+
+/* Focus / Selection */
+body.dashboard-theme *:focus-visible { outline-color: #006633 !important; }
+body.dashboard-theme ::selection {
+  background-color: #bbf7d0 !important;
+  color: #003d1f !important;
+}
+
+/* Forms */
+body.dashboard-theme input,
+body.dashboard-theme textarea,
+body.dashboard-theme select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+}
+body.dashboard-theme input::placeholder,
+body.dashboard-theme textarea::placeholder { color: #94a3b8 !important; }
+
+/* ============================================================
+   SHADOW CARD COMPONENT
+   Modern shadow card with green theme and animated elements
+   ============================================================ */
+
+.shadow-card {
+  width: 100%;
+  height: 380px;
+  background: linear-gradient(135deg, #005229 0%, #003d1f 100%);
+  border-radius: 10px;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 
+    inset 0 -3em 3em rgba(0, 0, 0, 0.2),
+    0 0 0 2px rgba(212, 175, 55, 0.4),
+    0.3em 0.3em 1em rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(0, 102, 51, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.shadow-card:hover {
+  border-radius: 15px;
+  box-shadow: 
+    inset 0 -3em 3em rgba(0, 0, 0, 0.25),
+    0 0 0 3px rgba(212, 175, 55, 0.6),
+    0.5em 0.5em 1.5em rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(0, 102, 51, 0.5),
+    0 0 40px rgba(212, 175, 55, 0.2);
+}
+
+.shadow-card-inner {
+  padding: 1.25em;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  position: relative;
+  z-index: 2;
+}
+
+.category-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(212, 175, 55, 0.9);
+  color: white;
+  padding: 0.25em 0.75em;
+  border-radius: 20px;
+  font-size: 0.7em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
+}
+
+.image-section {
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  transition: all 0.3s ease;
+}
+
+.shadow-card:hover .image-section {
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.shadow-card:hover .card-image {
+  transform: scale(1.05);
+}
+
+.play-button {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 102, 51, 0.7);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.play-button:hover {
+  background: rgba(0, 102, 51, 0.85);
+}
+
+.level-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: rgba(212, 175, 55, 0.95);
+  color: white;
+  padding: 0.3em 0.6em;
+  border-radius: 8px;
+  font-size: 0.65em;
+  font-weight: 700;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 6px rgba(212, 175, 55, 0.3);
+}
+
+.content-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  flex: 1;
+}
+
+.rating-section {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 0.5em 0;
+}
+
+.rating-stars {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  font-size: 0.85em;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.students-count {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  font-size: 0.8em;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+
+.card-title {
+  color: #ffffff;
+  font-size: 1em;
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.3s ease;
+}
+
+.card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.shadow-card:hover .card-title {
+  color: #D4AF37;
+}
+
+.instructor-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.5em;
+  background: rgba(212, 175, 55, 0.15);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.instructor-profile:hover {
+  background: rgba(212, 175, 55, 0.25);
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+.instructor-avatar {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
+}
+
+.instructor-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.instructor-name {
+  font-size: 0.8em;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 0.5em;
+}
+
+.price-tag {
+  color: #D4AF37;
+  font-weight: 800;
+  font-size: 1.1em;
+  transition: color 0.3s ease;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.shadow-card:hover .price-tag {
+  color: #FFD700;
+}
+
+.action-button {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  border: none;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+}
+
+.action-button:hover {
+  background: linear-gradient(135deg, #FFD700 0%, #D4AF37 100%);
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.6);
 }

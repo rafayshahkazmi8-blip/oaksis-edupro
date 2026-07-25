@@ -57,33 +57,42 @@ const pricingPlans = [
 
 const PricingPage = () => {
   return (
-    <main className="min-h-screen flex flex-col bg-white selection:bg-primary selection:text-white">
+    <main className="min-h-screen flex flex-col bg-primary-50 selection:bg-primary selection:text-white">
       <Navbar />
 
-      {/* ── Light Hero Section with Box Pattern ── */}
-      <section className="pt-36 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-white relative border-b border-gray-100 bg-box-pattern text-center">
+      {/* ── Hero Section with Video Background ── */}
+      <section className="pt-36 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-primary-900 relative border-b border-primary-700 text-center">
+        <video
+          src="/video_f17a7e97501e.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-primary-900/90" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-primary-50 text-primary rounded-xl text-[10px] font-black uppercase tracking-widest mb-6 border border-primary-100"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-golden/20 text-golden rounded-xl text-[10px] font-black uppercase tracking-widest mb-6 border border-golden/30"
           >
             <Zap className="w-4 h-4" />
-            <span>Investment in Excellence</span>
+            <span className="text-golden">Investment in Excellence</span>
           </motion.div>
           <motion.h1 
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-3xl md:text-6xl font-black text-gray-900 mb-6 tracking-tight leading-tight"
+            className="text-3xl md:text-6xl font-black text-white mb-6 tracking-tight leading-tight"
           >
-            Transparent <br /><span className="text-primary">Scholarships</span> & Pricing
+            Transparent <br /><span className="text-golden">Scholarships</span> & Pricing
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-gray-500 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10 font-medium"
+            className="text-gray-300 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10 font-medium"
           >
             Invest in world-class education. We offer flexible plans and need-based scholarships for high-achieving students globally.
           </motion.p>
@@ -91,7 +100,7 @@ const PricingPage = () => {
       </section>
 
       {/* ── Pricing Grid ── */}
-      <section className="py-32 bg-white relative">
+      <section className="py-32 bg-primary-50 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {pricingPlans.map((plan, i) => (
@@ -103,27 +112,27 @@ const PricingPage = () => {
                 transition={{ delay: i * 0.1 }}
                 className={`p-10 rounded-[2.5rem] border flex flex-col h-full relative transition-all group hover:shadow-2xl ${
                   plan.popular 
-                    ? "border-primary shadow-xl shadow-primary/5 bg-white scale-105 z-10" 
-                    : "border-gray-100 bg-gray-50 hover:bg-white"
+                    ? "border-golden shadow-xl shadow-golden/20 bg-primary-900/40 scale-105 z-10" 
+                    : "border-primary-700/30 bg-primary-900/20 hover:bg-primary-900/40"
                 }`}
               >
                 {plan.popular && (
-                  <div className="absolute -top-5 left-1/2 -translate-x-1/2 px-6 py-2 bg-primary text-white text-[10px] font-black uppercase tracking-widest rounded-full shadow-xl">
+                  <div className="absolute -top-5 left-1/2 -translate-x-1/2 px-6 py-2 bg-golden text-white text-[10px] font-black uppercase tracking-widest rounded-full shadow-xl">
                     Most Popular Choice
                   </div>
                 )}
                 <div className="mb-10">
-                  <h3 className="text-2xl font-black text-gray-900 mb-3 tracking-tight">{plan.name}</h3>
+                  <h3 className="text-2xl font-black text-white mb-3 tracking-tight">{plan.name}</h3>
                   <p className="text-gray-400 text-[10px] font-black uppercase tracking-widest leading-relaxed">{plan.desc}</p>
                 </div>
                 <div className="mb-10 flex items-baseline gap-2">
-                  <span className="text-4xl font-black text-gray-900 tracking-tight">{plan.price}</span>
+                  <span className="text-4xl font-black text-golden tracking-tight">{plan.price}</span>
                   <span className="text-gray-400 text-[10px] font-black uppercase tracking-widest">{plan.period}</span>
                 </div>
                 <div className="space-y-5 flex-1 mb-12">
                   {plan.features.map((feature, j) => (
-                    <div key={j} className="flex items-start gap-4 text-xs font-bold text-gray-600">
-                      <Check className={`w-5 h-5 shrink-0 p-1 rounded-full ${plan.popular ? "bg-primary text-white" : "bg-gray-200 text-gray-500"}`} />
+                    <div key={j} className="flex items-start gap-4 text-xs font-bold text-gray-300">
+                      <Check className={`w-5 h-5 shrink-0 p-1 rounded-full ${plan.popular ? "bg-golden text-white" : "bg-primary-700 text-gray-400"}`} />
                       <span className="leading-tight">{feature}</span>
                     </div>
                   ))}
@@ -132,8 +141,8 @@ const PricingPage = () => {
                   href="/auth/signup"
                   className={`w-full py-5 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] text-center transition-all shadow-xl ${
                     plan.popular 
-                      ? "bg-primary text-white shadow-primary/20 hover:bg-primary-600 active:scale-95" 
-                      : "bg-white border-2 border-gray-100 text-gray-900 hover:border-primary/20 hover:text-primary active:scale-95"
+                      ? "bg-golden text-white shadow-golden/20 hover:bg-golden-600 active:scale-95" 
+                      : "bg-primary-900/50 border-2 border-primary-700/50 text-white hover:border-golden/50 hover:text-golden active:scale-95"
                   }`}
                 >
                   {plan.cta}

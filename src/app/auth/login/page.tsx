@@ -66,15 +66,25 @@ function LoginContent() {
         const autoCreateProfile = async () => {
           try {
             console.log("🛠️ Attempting auto-provisioning for missing profile...");
-            await api.post('/users/profile', { 
+            const token = await user?.getIdToken();
+            const createRes = await api.post('/users/profile', { 
               name: user?.displayName || "EduPro Student", 
               email: user?.email, 
               role: "student" 
+            }, {
+              headers: {
+                Authorization: `Bearer ${token}`
+              }
             });
+            console.log("✅ Profile created successfully:", createRes.data);
             refreshDbUser(); // Trigger refresh
-          } catch (err) {
+          } catch (err: any) {
             console.error("❌ Auto-provisioning failed:", err);
-            toast.error("Account profile missing. Please contact support.");
+            // If profile creation fails, redirect to signup page
+            toast.error("Please complete your profile setup");
+            setTimeout(() => {
+              router.push('/auth/signup');
+            }, 1500);
           }
         };
         autoCreateProfile();
@@ -122,17 +132,15 @@ function LoginContent() {
       {/* ── Left Branded Panel (Light Theme) ── */}
       <div className="hidden lg:flex lg:w-[45%] bg-white border-r border-gray-100 relative overflow-hidden flex-col justify-between p-16">
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
-          style={{ backgroundImage: "radial-gradient(#002366 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
+          style={{ backgroundImage: "radial-gradient(#006633 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
         <div className="absolute top-0 right-0 w-[40rem] h-[40rem] bg-primary/5 blur-[120px] rounded-full translate-x-1/2 -translate-y-1/2" />
         
-        <Link href="/" className="relative flex items-center gap-3 z-10 group">
-          <div className="bg-primary p-2.5 rounded-xl shadow-lg shadow-primary/20 group-hover:rotate-6 transition-transform">
-            <GraduationCap className="text-white w-6 h-6" />
-          </div>
-          <div className="leading-none">
-            <span className="font-black text-2xl text-gray-900">Edu<span className="text-primary">Pro</span></span>
-            <span className="block text-[8px] font-bold uppercase tracking-[0.3em] text-gray-400 mt-0.5">Academy</span>
-          </div>
+        <Link href="/" className="relative flex items-center z-10 group">
+          <img
+            src="/logo.png"
+            alt="OAKSIS Academy"
+            className="h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          />
         </Link>
 
         <div className="relative z-10">

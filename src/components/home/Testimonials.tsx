@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 
 const testimonials = [
   {
-    text: "EduPro Academy is the definitive platform for O/A Level preparation. The depth of instruction in Mathematics and Physics is unparalleled — I achieved A* in both subjects.",
+    text: "This is the definitive platform for O/A Level preparation. The depth of instruction in Mathematics and Physics is unparalleled — I achieved A* in both subjects.",
     author: "Ahmed Raza",
     role: "O-Level Student",
     image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=200&h=200",
@@ -27,10 +27,10 @@ const testimonials = [
 
 const Testimonials = () => {
   return (
-    <section className="section-container bg-gradient-to-b from-white via-primary-50/20 to-white relative overflow-hidden">
+    <section className="section-container bg-white relative overflow-hidden">
       {/* Animated background elements */}
-      <div className="absolute -top-40 right-1/4 w-[500px] h-[500px] bg-primary-100/30 rounded-full blur-3xl pointer-events-none animate-pulse" />
-      <div className="absolute -bottom-32 left-0 w-[400px] h-[400px] bg-primary-50/40 rounded-full blur-3xl pointer-events-none" style={{ animationDelay: "2s" }} />
+      <div className="absolute -top-40 right-1/4 w-[500px] h-[500px] bg-primary-100/50 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-32 left-0 w-[400px] h-[400px] bg-primary-100/50 rounded-full blur-3xl pointer-events-none" style={{ animationDelay: "2s" }} />
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto mb-14">
         <span className="badge-primary mb-4">Student Success Stories</span>
@@ -48,10 +48,10 @@ const Testimonials = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-edu-slate-500 text-base leading-relaxed"
+          className="text-gray-600 text-base leading-relaxed"
         >
           Join thousands of high-achievers worldwide who have transformed their
-          academic journey through EduPro Academy.
+          academic journey.
         </motion.p>
       </div>
 
@@ -65,14 +65,14 @@ const Testimonials = () => {
             whileHover={{ y: -8, scale: 1.02 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="bg-white/70 backdrop-blur-xl border border-edu-slate-100/60 rounded-2xl p-8 shadow-lg hover:shadow-2xl hover:shadow-primary/15 transition-all duration-400 flex flex-col hover:bg-white/90 relative group"
+            className="bg-primary-50/50 border border-primary-100 rounded-2xl p-8 shadow-md hover:shadow-2xl hover:shadow-primary/5 transition-all duration-400 flex flex-col hover:bg-white relative group"
           >
             {/* Gradient border on hover */}
-            <div className="absolute -inset-0.5 bg-gradient-to-br from-primary/0 via-primary/0 to-primary/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+            <div className="absolute -inset-0.5 bg-gradient-to-br from-golden/0 via-golden/0 to-golden/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
             <div className="relative z-10">
               {/* Quote icon */}
               <motion.div 
-                className="w-12 h-12 bg-gradient-to-br from-primary to-primary-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-primary/30 group-hover:scale-110 transition-transform"
+                className="w-12 h-12 bg-gradient-to-br from-golden to-golden-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-golden/30 group-hover:scale-110 transition-transform"
                 whileHover={{ rotate: 10 }}
               >
                 <Quote className="w-5 h-5 text-white fill-current" />
@@ -91,14 +91,14 @@ const Testimonials = () => {
                     whileHover={{ scale: 1.1 }}
                     transition={{ delay: i * 0.05 }}
                   >
-                    <Star className="w-4 h-4 text-amber-400 fill-current drop-shadow-sm" />
+                    <Star className="w-4 h-4 text-golden fill-current drop-shadow-sm" />
                   </motion.div>
                 ))}
               </motion.div>
 
               {/* Text */}
               <motion.p 
-                className="text-edu-slate-600 text-sm leading-relaxed flex-1 mb-8 font-medium"
+                className="text-gray-600 text-sm leading-relaxed flex-1 mb-8 font-medium"
                 initial={{ opacity: 0.8 }}
                 whileHover={{ opacity: 1 }}
               >
@@ -106,16 +106,16 @@ const Testimonials = () => {
               </motion.p>
 
               {/* Author */}
-              <div className="flex items-center gap-4 pt-6 border-t border-edu-slate-100/50">
+              <div className="flex items-center gap-4 pt-6 border-t border-primary-100">
                 <motion.img
                   src={t.image || undefined}
                   alt={t.author}
-                  className="w-12 h-12 rounded-xl object-cover border-3 border-primary-100 shadow-md group-hover:border-primary-200"
+                  className="w-12 h-12 rounded-xl object-cover border-2 border-primary-100 shadow-md group-hover:border-primary/30"
                   whileHover={{ scale: 1.05 }}
                 />
                 <div>
-                  <h4 className="font-bold text-edu-slate-900 text-sm group-hover:text-primary transition-colors">{t.author}</h4>
-                  <p className="text-[11px] text-primary-600 font-semibold uppercase tracking-wider mt-0.5">
+                  <h4 className="font-bold text-gray-900 text-sm group-hover:text-primary transition-colors">{t.author}</h4>
+                  <p className="text-[11px] text-primary font-semibold uppercase tracking-wider mt-0.5">
                     {t.role}
                   </p>
                 </div>

@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { PlayCircle, Clock, CheckCircle, Lock, ChevronRight, RotateCcw, TrendingUp, Award, Plus, Loader2, Video, Sparkles, BookOpen } from "lucide-react";
+import { PlayCircle, Clock, CheckCircle, Lock, ChevronRight, RotateCcw, TrendingUp, Award, Plus, Video, Sparkles, BookOpen, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
 import SlideOverlay from "@/components/ui/SlideOverlay";
 import api from "@/lib/api";

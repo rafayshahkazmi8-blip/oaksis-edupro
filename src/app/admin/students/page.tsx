@@ -220,7 +220,7 @@ export default function AdminStudents() {
         isOpen={isFormOpen}
         onClose={() => setIsFormOpen(false)}
         title={editingStudent ? "Synchronize Enrollment" : "Register Global Learner"}
-        subtitle={editingStudent ? "Update student status and manifest" : "Onboard a new student into the EduPro ecosystem"}
+        subtitle={editingStudent ? "Update student status and manifest" : "Onboard a new student into the OAKSIS ecosystem"}
       >
         <div className="space-y-6">
           <div className="space-y-1.5">

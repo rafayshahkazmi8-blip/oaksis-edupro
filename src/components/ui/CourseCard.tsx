@@ -46,8 +46,8 @@ const CourseCard: React.FC<CourseCardProps> = ({
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -12 }}
-      transition={{ duration: 0.3 }}
-      className="group bg-white rounded-3xl border-2 border-gray-100 shadow-lg hover:shadow-2xl hover:shadow-primary/20 hover:border-primary/40 transition-all duration-500 overflow-hidden flex flex-col h-full relative"
+      transition={{ duration: 0.3, ease: "easeOut" }}
+      className="group bg-white rounded-3xl border-2 border-gray-100 shadow-lg hover:shadow-2xl hover:shadow-primary/20 hover:border-primary/40 transition-all duration-500 ease-out overflow-hidden flex flex-col h-full relative"
     >
       {/* Glow effect on hover */}
       <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/0 via-primary/10 to-primary/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
@@ -56,19 +56,19 @@ const CourseCard: React.FC<CourseCardProps> = ({
         {/* Image Section */}
         <div className="relative aspect-[16/10] overflow-hidden shrink-0 bg-gradient-to-br from-primary-100 via-primary-50 to-blue-100">
           {showVideo && demoVideo ? (
-            <iframe
+            <video
               src={demoVideo}
-              title={title}
-              className="w-full h-full"
-              allowFullScreen
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              className="w-full h-full object-cover"
+              controls
+              autoPlay
+              controlsList="nodownload"
             />
           ) : (
             <>
               <img
                 src={image || "https://images.unsplash.com/photo-1516307365440-15265e8537d3?auto=format&fit=crop&q=80&w=800&h=500"}
                 alt={title}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-125"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 onError={(e) => {
                   const img = e.target as HTMLImageElement;
                   img.src = "https://images.unsplash.com/photo-1516307365440-15265e8537d3?auto=format&fit=crop&q=80&w=800&h=500";
@@ -90,24 +90,24 @@ const CourseCard: React.FC<CourseCardProps> = ({
             </>
           )}
         <div className="absolute top-3 left-3 flex flex-col gap-2">
-          <span className="px-2.5 py-1 bg-white/90 backdrop-blur-md text-primary text-[9px] font-black uppercase tracking-widest rounded-md shadow-sm border border-white/20">
+          <span className="px-2.5 py-1 bg-white/90 backdrop-blur-md text-primary text-[9px] font-black uppercase tracking-widest rounded-md shadow-sm border border-white/20 hover:bg-white hover:border-primary/20 transition-all duration-300">
             {category}
           </span>
-          <span className="px-2.5 py-1 bg-primary text-white text-[9px] font-black uppercase tracking-widest rounded-md shadow-sm">
+          <span className="px-2.5 py-1 bg-primary text-white text-[9px] font-black uppercase tracking-widest rounded-md shadow-sm hover:bg-primary-600 transition-colors duration-300">
             {level}
           </span>
         </div>
       </div>
 
         {/* Content Section */}
-        <div className="p-6 flex flex-col flex-1 relative z-10">
+        <div className="p-5 md:p-6 flex flex-col flex-1 relative z-10">
           <motion.div 
             className="flex items-center gap-3 mb-4"
             initial={{ opacity: 0.7 }}
             whileHover={{ opacity: 1 }}
             transition={{ duration: 0.3 }}
           >
-            <div className="flex items-center gap-1.5 px-2 py-1 bg-yellow-50 rounded-lg">
+            <div className="flex items-center gap-1.5 px-2 py-1 bg-yellow-50 rounded-lg hover:bg-yellow-100 transition-colors duration-300">
               <Star className="w-3.5 h-3.5 text-yellow-400 fill-current" />
               <span className="text-xs font-black text-gray-900">{rating.toFixed(1)}</span>
             </div>
@@ -118,16 +118,16 @@ const CourseCard: React.FC<CourseCardProps> = ({
             </div>
           </motion.div>
 
-          <h3 className="text-sm font-black text-gray-900 leading-snug mb-3 group-hover:text-primary transition-colors line-clamp-2 h-10">
-            <Link href={`/courses/${id}`} className="hover:underline">{title}</Link>
+          <h3 className="text-sm font-black text-gray-900 leading-snug mb-3 group-hover:text-primary transition-colors duration-300 line-clamp-2 h-10">
+            <Link href={`/courses/${id}`} className="hover:underline decoration-2 decoration-primary/30 underline-offset-2">{title}</Link>
           </h3>
 
-          <div className="mt-auto pt-6 flex items-center justify-between border-t-2 border-gray-100">
-            <div className="flex items-center gap-2.5">
+          <div className="mt-auto pt-5 md:pt-6 flex items-center justify-between border-t-2 border-gray-100">
+            <div className="flex items-center gap-2.5 group-hover:translate-x-1 transition-transform duration-300">
               <img 
                 src={teacherImage || null} 
                 alt={teacherName} 
-                className="w-9 h-9 rounded-full object-cover border-2 border-primary/20 shadow-md"
+                className="w-9 h-9 rounded-full object-cover border-2 border-primary/20 shadow-md hover:border-primary/40 transition-colors duration-300"
               />
               <div className="flex flex-col">
                 <span className="text-xs font-bold text-gray-900 leading-none">{teacherName}</span>
@@ -137,9 +137,9 @@ const CourseCard: React.FC<CourseCardProps> = ({
             <motion.div 
               className="text-right"
               whileHover={{ scale: 1.1 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.2, type: "spring" }}
             >
-              <span className="text-base font-black text-primary">{price}</span>
+              <span className="text-base md:text-lg font-black text-primary group-hover:text-primary-700 transition-colors duration-300">{price}</span>
             </motion.div>
           </div>
         </div>

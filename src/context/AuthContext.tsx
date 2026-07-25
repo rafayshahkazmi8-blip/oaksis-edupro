@@ -33,23 +33,43 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setUser(firebaseUser);
       if (firebaseUser) {
         try {
-          const res = await api.get('/users/profile');
+          // Get fresh token
+          const token = await firebaseUser.getIdToken();
+          const res = await api.get('/users/profile', {
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
+          });
           setDbUser(res.data);
-        } catch (error) {
+        } catch (error: any) {
+          // If 401, just set dbUser to null - don't sign out from Firebase
+          // This allows the user to stay logged in and the layout will handle redirect
+          if (error.response?.status === 401 || error.isAuthError) {
+            setDbUser(null);
+            setLoading(false);
+            return;
+          }
+          
           // Profile doesn't exist yet in backend.
           // Only auto-create for OAuth users (Google) who already have displayName.
-          // For email/password signups, the signup page handles profile creation
-          // with the correct name from the form.
           if (firebaseUser.email && firebaseUser.displayName) {
             try {
+               const token = await firebaseUser.getIdToken();
                const createRes = await api.post('/users/profile', {
                   email: firebaseUser.email,
                   name: firebaseUser.displayName,
                   profilePicture: firebaseUser.photoURL || '',
+               }, {
+                 headers: {
+                   Authorization: `Bearer ${token}`
+                 }
                });
                setDbUser(createRes.data);
-            } catch (e) {
-               console.error("Error creating user profile:", e);
+            } catch (e: any) {
+               // If profile creation fails with 401, just set dbUser to null
+               if (e.response?.status === 401 || e.isAuthError) {
+                 setDbUser(null);
+               }
             }
           }
         }
@@ -67,8 +87,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
               } else {
                 setDbUser(null);
               }
-           } catch (e) {
-              console.error("❌ Admin session validation failed:", e);
+           } catch (e: any) {
               localStorage.removeItem('adminUser');
               localStorage.removeItem('token');
               setDbUser(null);

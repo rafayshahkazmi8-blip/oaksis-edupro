@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import CourseCard from "@/components/ui/CourseCard";
+import UiverseCourseCard from "@/components/ui/UiverseCourseCard";
 import { ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -27,13 +27,10 @@ const FeaturedCourses = () => {
   }, []);
 
   return (
-    <section className="section-container bg-gradient-to-b from-primary-50/30 to-white relative overflow-hidden">
-      {/* Decorative animated elements */}
-      <div className="absolute top-20 right-0 w-96 h-96 bg-primary-100/20 rounded-full blur-3xl pointer-events-none animate-pulse" />
-      <div className="absolute -bottom-32 left-1/4 w-[600px] h-[600px] bg-primary-50/30 rounded-full blur-3xl pointer-events-none animate-pulse" style={{ animationDelay: "1s" }} />
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+    <section className="section-container bg-primary-50 relative overflow-hidden">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-12">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary-50 text-primary rounded-lg text-[10px] font-black uppercase tracking-widest mb-4 border border-primary-100">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-golden/20 text-golden rounded-lg text-[10px] font-black uppercase tracking-widest mb-4 border border-golden/30 hover:bg-golden/30 hover:border-golden/50 transition-all duration-300">
             <Sparkles className="w-3 h-3" />
             Elite Curriculum
           </div>
@@ -41,21 +38,21 @@ const FeaturedCourses = () => {
             World-Class <br />
             <span className="text-primary">Academic Excellence</span>
           </h2>
-          <p className="mt-4 text-gray-500 text-lg leading-relaxed">
+          <p className="mt-4 text-gray-600 text-base md:text-lg leading-relaxed">
             Direct access to top-tier O/A Level examiners and language experts
             from across the globe.
           </p>
         </div>
         <Link
           href="/courses"
-          className="group inline-flex items-center gap-2 text-sm font-bold text-primary hover:translate-x-1 transition-transform"
+          className="group inline-flex items-center gap-2 text-sm font-bold text-primary hover:translate-x-1 transition-transform duration-300"
         >
           Explore All Courses
-          <ArrowRight className="w-4 h-4" />
+          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 min-h-[400px]">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6 min-h-[400px]">
         {loading ? (
           Array(4).fill(0).map((_, i) => (
             <div key={i} className="bg-gray-50 rounded-3xl aspect-[3/4] animate-pulse border-2 border-gray-100" />
@@ -66,9 +63,9 @@ const FeaturedCourses = () => {
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
+            transition={{ delay: i * 0.1, duration: 0.5, ease: "easeOut" }}
           >
-            <CourseCard
+            <UiverseCourseCard
               id={course._id}
               title={course.title}
               instructor={course.instructor}

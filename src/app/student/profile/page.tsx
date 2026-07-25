@@ -12,6 +12,8 @@ import SlideOver from "@/components/ui/SlideOver";
 import api from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import toast from "react-hot-toast";
+import { auth } from "@/lib/firebase";
+import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "firebase/auth";
 
 export default function StudentProfile() {
   const { dbUser, refreshDbUser, logout } = useAuth();
@@ -24,6 +26,9 @@ export default function StudentProfile() {
   
   const [showOld, setShowOld] = useState(false);
   const [showNew, setShowNew] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [updatingSecurity, setUpdatingSecurity] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -62,6 +67,38 @@ export default function StudentProfile() {
       toast.error("Failed to update profile", { id: toastId });
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleSecuritySubmit = async () => {
+    if (!currentPassword || !newPassword) {
+      toast.error("Please fill all password fields.");
+      return;
+    }
+    if (newPassword.length < 6) {
+      toast.error("New password must be at least 6 characters.");
+      return;
+    }
+    
+    setUpdatingSecurity(true);
+    try {
+      const currentUser = auth.currentUser;
+      if (!currentUser || !currentUser.email) {
+        toast.error("Not authenticated");
+        return;
+      }
+      const credential = EmailAuthProvider.credential(currentUser.email, currentPassword);
+      await reauthenticateWithCredential(currentUser, credential);
+      await updatePassword(currentUser, newPassword);
+      
+      toast.success("Security updated successfully!");
+      setCurrentPassword("");
+      setNewPassword("");
+    } catch (err: any) {
+      console.error(err);
+      toast.error(err.message || "Failed to update security. Check current password.");
+    } finally {
+      setUpdatingSecurity(false);
     }
   };
 
@@ -238,26 +275,46 @@ export default function StudentProfile() {
             >
               <h3 className="text-lg font-black text-gray-900 tracking-tight mb-8">Update Password</h3>
               <div className="space-y-4 max-w-md">
-                {[
-                  { label: "Current Password", show: showOld, toggle: () => setShowOld(!showOld) },
-                  { label: "New Password", show: showNew, toggle: () => setShowNew(!showNew) },
-                ].map((field, i) => (
-                  <div key={i}>
-                    <label className="text-xs font-bold text-gray-500 mb-1.5 block">{field.label}</label>
-                    <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-3.5 h-3.5" />
-                      <input 
-                        type={field.show ? "text" : "password"} 
-                        placeholder="••••••••"
-                        className="w-full pl-9 pr-10 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all" 
-                      />
-                      <button type="button" onClick={field.toggle} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary">
-                        {field.show ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                      </button>
-                    </div>
+                <div>
+                  <label className="text-xs font-bold text-gray-500 mb-1.5 block">Current Password</label>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-3.5 h-3.5" />
+                    <input 
+                      type={showOld ? "text" : "password"} 
+                      placeholder="••••••••"
+                      value={currentPassword}
+                      onChange={(e) => setCurrentPassword(e.target.value)}
+                      className="w-full pl-9 pr-10 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all" 
+                    />
+                    <button type="button" onClick={() => setShowOld(!showOld)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary">
+                      {showOld ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                    </button>
                   </div>
-                ))}
-                <button className="w-full py-3 bg-primary text-white text-xs font-black uppercase tracking-widest rounded-lg hover:bg-primary-600 transition-all shadow-lg shadow-primary/20">
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold text-gray-500 mb-1.5 block">New Password</label>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-3.5 h-3.5" />
+                    <input 
+                      type={showNew ? "text" : "password"} 
+                      placeholder="••••••••"
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      className="w-full pl-9 pr-10 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all" 
+                    />
+                    <button type="button" onClick={() => setShowNew(!showNew)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary">
+                      {showNew ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                    </button>
+                  </div>
+                </div>
+
+                <button 
+                  onClick={handleSecuritySubmit}
+                  disabled={updatingSecurity}
+                  className="w-full py-3 bg-primary text-white text-xs font-black uppercase tracking-widest rounded-lg hover:bg-primary-600 transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2 disabled:opacity-60"
+                >
+                  {updatingSecurity && <Loader2 className="w-4 h-4 animate-spin" />}
                   Update Security
                 </button>
               </div>

@@ -32,7 +32,7 @@ const features = [
 
 export const ParallaxShowcase = () => {
   return (
-    <section className="relative py-24 bg-gradient-to-b from-white to-primary-50/30">
+    <section className="relative py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Section with Parallax */}
         <div className="mb-24">
@@ -44,7 +44,7 @@ export const ParallaxShowcase = () => {
                 viewport={{ once: true }}
                 className="text-4xl lg:text-5xl font-black text-gray-900 mb-6"
               >
-                Why Students Choose EduPro
+                Why Students Choose OAKSIS
               </motion.h2>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -64,10 +64,10 @@ export const ParallaxShowcase = () => {
           {features.map((feature, i) => (
             <StaggerChild key={i} index={i}>
               <motion.div
-                className="p-8 rounded-2xl border border-gray-100 bg-white/50 backdrop-blur-sm hover:border-primary/20 hover:bg-white transition-all group"
+                className="p-8 rounded-2xl border border-primary-100 bg-primary-50/50 backdrop-blur-sm hover:border-primary/30 hover:bg-white hover:shadow-xl hover:shadow-primary/5 transition-all group"
                 whileHover={{ y: -8 }}
               >
-                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary-50 to-primary-100 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+                <div className="w-14 h-14 rounded-xl bg-golden/10 border border-golden/30 flex items-center justify-center mb-6 text-golden group-hover:scale-110 transition-transform">
                   {feature.icon}
                 </div>
                 <h3 className="text-xl font-black text-gray-900 mb-3">{feature.title}</h3>
@@ -79,18 +79,18 @@ export const ParallaxShowcase = () => {
 
         {/* Stats Section with Parallax */}
         <ParallaxSection offset={-50} direction="down">
-          <div className="bg-gradient-to-r from-primary/10 via-transparent to-primary/10 rounded-3xl p-12 border border-primary/10">
+          <div className="bg-primary rounded-3xl p-12 border border-primary-600 shadow-2xl shadow-primary/20">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
               <div>
                 <motion.div
                   initial={{ opacity: 0, scale: 0.5 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  className="text-4xl font-black text-primary mb-2"
+                  className="text-4xl font-black text-white mb-2"
                 >
                   <ScrollCounter target={50000} suffix="+" />
                 </motion.div>
-                <p className="text-gray-600 font-semibold">Active Students</p>
+                <p className="text-white/85 font-semibold">Active Students</p>
               </div>
               <div>
                 <motion.div
@@ -98,11 +98,11 @@ export const ParallaxShowcase = () => {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.1 }}
-                  className="text-4xl font-black text-primary mb-2"
+                  className="text-4xl font-black text-white mb-2"
                 >
                   <ScrollCounter target={1200} suffix="+" />
                 </motion.div>
-                <p className="text-gray-600 font-semibold">Premium Courses</p>
+                <p className="text-white/85 font-semibold">Premium Courses</p>
               </div>
               <div>
                 <motion.div
@@ -110,11 +110,11 @@ export const ParallaxShowcase = () => {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.2 }}
-                  className="text-4xl font-black text-primary mb-2"
+                  className="text-4xl font-black text-white mb-2"
                 >
                   <ScrollCounter target={98} suffix="%" />
                 </motion.div>
-                <p className="text-gray-600 font-semibold">Success Rate</p>
+                <p className="text-white/85 font-semibold">Success Rate</p>
               </div>
               <div>
                 <motion.div
@@ -122,11 +122,11 @@ export const ParallaxShowcase = () => {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.3 }}
-                  className="text-4xl font-black text-primary mb-2"
+                  className="text-4xl font-black text-white mb-2"
                 >
                   <ScrollCounter target={4.9} suffix="" />
                 </motion.div>
-                <p className="text-gray-600 font-semibold">Avg Rating</p>
+                <p className="text-white/85 font-semibold">Avg Rating</p>
               </div>
             </div>
           </div>

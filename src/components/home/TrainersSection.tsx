@@ -8,10 +8,10 @@ import { TEACHERS } from "@/lib/data";
 
 const TrainersSection = () => {
   return (
-    <section className="bg-gradient-to-b from-primary-50/40 to-white relative overflow-hidden">
+    <section className="bg-primary-50 relative overflow-hidden">
       {/* Animated background */}
-      <div className="absolute top-40 left-0 w-[500px] h-[500px] bg-primary-100/20 rounded-full blur-3xl pointer-events-none animate-pulse" />
-      <div className="absolute bottom-0 right-1/4 w-[450px] h-[450px] bg-primary-50/30 rounded-full blur-3xl pointer-events-none" style={{ animationDelay: "1.5s" }} />
+      <div className="absolute top-40 left-0 w-[500px] h-[500px] bg-primary-100/50 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[450px] h-[450px] bg-primary-100/50 rounded-full blur-3xl pointer-events-none" style={{ animationDelay: "1.5s" }} />
       <div className="section-container">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
@@ -24,14 +24,14 @@ const TrainersSection = () => {
             className="heading-h2 mt-4 mb-4"
           >
             Learn from the{" "}
-            <span className="text-black">Best Experts</span>
+            <span className="text-primary">Best Experts</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-edu-slate-500 text-base leading-relaxed"
+            className="text-gray-600 text-base leading-relaxed"
           >
             Our instructors are industry veterans, subject matter experts, and
             dedicated educators committed to your success worldwide.
@@ -50,9 +50,9 @@ const TrainersSection = () => {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="group"
             >
-              <div className="bg-white/70 backdrop-blur-xl border border-edu-slate-100/50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-primary/15 transition-all duration-400 hover:bg-white/90 relative">
+              <div className="bg-white border border-primary-100 rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:shadow-primary/5 transition-all duration-400 relative">
                 {/* Photo */}
-                <div className="relative h-64 overflow-hidden bg-gradient-to-br from-gray-100 to-gray-50">
+                <div className="relative h-64 overflow-hidden bg-gradient-to-br from-primary-800 to-primary-900">
                   <motion.img
                     src={trainer.image || undefined}
                     alt={trainer.name}
@@ -66,27 +66,27 @@ const TrainersSection = () => {
                     className="absolute bottom-4 left-4 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2 rounded-xl shadow-lg border border-white/50 group-hover:shadow-xl group-hover:scale-105"
                     whileHover={{ scale: 1.05 }}
                   >
-                    <Star className="w-4 h-4 text-amber-400 fill-current drop-shadow-sm" />
-                    <span className="text-xs font-black text-edu-slate-900">{trainer.rating}</span>
-                    <span className="text-[10px] text-edu-slate-500 font-semibold">({trainer.reviews})</span>
+                    <Star className="w-4 h-4 text-golden fill-current drop-shadow-sm" />
+                    <span className="text-xs font-black text-gray-900">{trainer.rating}</span>
+                    <span className="text-[10px] text-gray-500 font-semibold">({trainer.reviews})</span>
                   </motion.div>
                 </div>
 
                 {/* Body */}
                 <div className="p-6 relative z-10">
                   <motion.p 
-                    className="text-[10px] font-black text-primary uppercase tracking-widest mb-2 group-hover:text-primary-600 transition-colors"
+                    className="text-[10px] font-black text-golden uppercase tracking-widest mb-2 group-hover:text-golden-600 transition-colors"
                     initial={{ opacity: 0.7 }}
                     whileHover={{ opacity: 1 }}
                   >
                     {trainer.specialty}
                   </motion.p>
-                  <h3 className="font-bold text-edu-slate-900 text-lg mb-1 group-hover:text-primary transition-colors">{trainer.name}</h3>
-                  <p className="text-xs text-edu-slate-400 font-semibold mb-5">{trainer.role}</p>
+                  <h3 className="font-bold text-gray-900 text-lg mb-1 group-hover:text-primary transition-colors">{trainer.name}</h3>
+                  <p className="text-xs text-gray-500 font-semibold mb-5">{trainer.role}</p>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-edu-slate-100/50">
+                  <div className="flex items-center justify-between pt-4 border-t border-primary-100">
                     <motion.div 
-                      className="flex items-center gap-2 text-xs text-edu-slate-600 font-semibold"
+                      className="flex items-center gap-2 text-xs text-gray-600 font-semibold"
                       whileHover={{ scale: 1.05 }}
                     >
                       <Users className="w-4 h-4 text-primary" />

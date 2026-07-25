@@ -38,7 +38,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-primary text-white pt-20 pb-10 relative overflow-hidden">
+    <footer className="bg-gradient-to-br from-primary-900 via-primary-800 to-primary-700 text-white pt-16 md:pt-20 pb-8 md:pb-10 relative overflow-hidden">
       {/* Very subtle diagonal line pattern */}
       <div
         className="absolute inset-0 opacity-5 pointer-events-none"
@@ -51,10 +51,10 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* ── Newsletter banner ──────────────────────── */}
-        <div className="bg-white/10 border border-white/15 rounded-2xl p-8 md:p-12 mb-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div className="bg-white/10 border border-white/15 rounded-2xl p-6 md:p-8 lg:p-12 mb-12 md:mb-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 md:gap-8 hover:bg-white/15 transition-colors duration-300">
           <div className="max-w-md">
-            <h3 className="text-xl md:text-2xl font-black text-white mb-2">
-              Stay Ahead with EduPro
+            <h3 className="text-lg md:text-xl lg:text-2xl font-black text-white mb-2">
+              Stay Ahead with OAKSIS
             </h3>
             <p className="text-white/60 text-sm leading-relaxed">
               Get new courses, study tips, and resources delivered to your
@@ -65,9 +65,9 @@ const Footer = () => {
             <input
               type="email"
               placeholder="Your email address"
-              className="flex-1 sm:w-72 px-5 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/40 text-sm focus:outline-none focus:ring-2 focus:ring-white/30 transition-all"
+              className="flex-1 sm:w-72 px-5 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/40 text-sm focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-white/40 transition-all duration-300"
             />
-            <button className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-primary rounded-xl font-bold text-sm hover:bg-primary-50 transition-all active:scale-95 shadow-lg shadow-black/10 whitespace-nowrap">
+            <button className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-primary rounded-xl font-bold text-sm hover:bg-primary-50 hover:shadow-xl hover:shadow-white/10 transition-all duration-300 active:scale-95 shadow-lg shadow-black/10 whitespace-nowrap">
               <Send className="w-4 h-4" />
               Subscribe
             </button>
@@ -75,31 +75,26 @@ const Footer = () => {
         </div>
 
         {/* ── Main grid ─────────────────────────────── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 md:gap-12 mb-12 md:mb-16">
 
           {/* Brand */}
-          <div className="lg:col-span-2 space-y-6">
-            <Link href="/" className="inline-flex items-center gap-3 group">
-              <div className="bg-white/15 p-2.5 rounded-xl group-hover:scale-105 transition-transform border border-white/20">
-                <GraduationCap className="text-white w-6 h-6" />
-              </div>
-              <div className="leading-none">
-                <span className="font-black text-xl text-white">EduPro</span>
-                <span className="block text-[9px] font-bold uppercase tracking-[0.3em] text-white/50 mt-0.5">Academy</span>
-              </div>
-            </Link>
-
-            <p className="text-white/55 text-sm leading-relaxed max-w-xs">
-              EduPro Academy is a globally trusted online learning platform
-              empowering students to master academics and advance their futures.
-            </p>
+          <div className="lg:col-span-2 space-y-5 md:space-y-6">
+            <div className="space-y-2">
+              <p className="text-white/55 text-sm leading-relaxed max-w-xs">
+                OAKSIS Academy is a globally trusted online learning platform
+                empowering students to master academics and advance their futures.
+              </p>
+              <p className="text-golden text-[10px] font-black uppercase tracking-widest">
+                Premium International Education Platform
+              </p>
+            </div>
 
             <div className="flex items-center gap-3">
               {socials.map(({ Icon, href }, i) => (
                 <a
                   key={i}
                   href={href}
-                  className="w-9 h-9 flex items-center justify-center bg-white/10 border border-white/15 rounded-lg hover:bg-white hover:text-primary transition-all text-white"
+                  className="w-9 h-9 flex items-center justify-center bg-white/10 border border-white/15 rounded-lg hover:bg-white hover:text-primary hover:scale-110 hover:shadow-lg hover:shadow-white/10 transition-all duration-300 text-white"
                 >
                   <Icon className="w-4 h-4" />
                 </a>
@@ -109,7 +104,7 @@ const Footer = () => {
 
           {/* Platform links */}
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 mb-5">
+            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 mb-4 md:mb-5">
               Platform
             </h4>
             <ul className="space-y-3">
@@ -117,7 +112,7 @@ const Footer = () => {
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="text-sm text-white/60 hover:text-white font-medium transition-colors hover:translate-x-0.5 inline-block"
+                    className="text-sm text-white/60 hover:text-white font-medium transition-colors duration-300 hover:translate-x-0.5 inline-block"
                   >
                     {l.label}
                   </Link>
@@ -128,7 +123,7 @@ const Footer = () => {
 
           {/* Resources */}
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 mb-5">
+            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 mb-4 md:mb-5">
               Resources
             </h4>
             <ul className="space-y-3">
@@ -136,7 +131,7 @@ const Footer = () => {
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="text-sm text-white/60 hover:text-white font-medium transition-colors hover:translate-x-0.5 inline-block"
+                    className="text-sm text-white/60 hover:text-white font-medium transition-colors duration-300 hover:translate-x-0.5 inline-block"
                   >
                     {l.label}
                   </Link>
@@ -147,23 +142,23 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 mb-5">
+            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 mb-4 md:mb-5">
               Contact
             </h4>
             <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <div className="w-8 h-8 bg-white/10 border border-white/15 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+              <li className="flex items-start gap-3 group">
+                <div className="w-8 h-8 bg-white/10 border border-white/15 rounded-lg flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-white/20 group-hover:border-white/30 transition-all duration-300">
                   <Mail className="w-3.5 h-3.5 text-white" />
                 </div>
                 <div>
                   <p className="text-[10px] text-white/35 uppercase tracking-wider mb-0.5">Email</p>
                   <a href="mailto:support@edupro.com" className="text-sm text-white/80 hover:text-white transition-colors">
-                    support@edupro.com
+                    support@oaksis.com
                   </a>
                 </div>
               </li>
-              <li className="flex items-start gap-3">
-                <div className="w-8 h-8 bg-white/10 border border-white/15 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+              <li className="flex items-start gap-3 group">
+                <div className="w-8 h-8 bg-white/10 border border-white/15 rounded-lg flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-white/20 group-hover:border-white/30 transition-all duration-300">
                   <Phone className="w-3.5 h-3.5 text-white" />
                 </div>
                 <div>
@@ -178,13 +173,18 @@ const Footer = () => {
         </div>
 
         {/* ── Bottom bar ────────────────────────────── */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-white/40 text-xs">
-            © {currentYear}{" "}
-            <span className="text-white font-semibold">EduPro Academy</span>.
-            All rights reserved. Built for future leaders worldwide.
-          </p>
-          <div className="flex items-center gap-6">
+        <div className="pt-6 md:pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="flex flex-col gap-2">
+            <p className="text-white/40 text-xs">
+              © {currentYear}{" "}
+              <span className="text-white font-semibold">OAKSIS Academy</span>.
+              All rights reserved. Built for future leaders worldwide.
+            </p>
+            <p className="text-white/30 text-[10px] italic">
+              Cambridge Assessment International Education & Pearson Edexcel syllabus codes are subject to official updates.
+            </p>
+          </div>
+          <div className="flex items-center gap-4 md:gap-6 flex-wrap justify-center">
             {[
               { label: "Privacy", href: "/privacy" },
               { label: "Terms",   href: "/terms"   },
@@ -193,7 +193,7 @@ const Footer = () => {
               <Link
                 key={l.label}
                 href={l.href}
-                className="text-[11px] font-semibold text-white/40 hover:text-white transition-colors uppercase tracking-wider"
+                className="text-[11px] font-semibold text-white/40 hover:text-white transition-colors duration-300 uppercase tracking-wider"
               >
                 {l.label}
               </Link>

@@ -14,8 +14,8 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "EduPro Academy | Premium Online Learning Platform",
-  description: "Expert courses, practical skills, and real results. Join EduPro Academy to master UI/UX design, web development, data science, and more.",
+  title: "OAKSIS Academy | Premium Online Learning Platform",
+  description: "Expert courses, practical skills, and real results. Join OAKSIS Academy to master UI/UX design, web development, data science, and more.",
 };
 
 import AnimatedBackground from "@/components/ui/AnimatedBackground";
@@ -33,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} ${poppins.variable} font-sans antialiased text-edu-slate-900 selection:bg-edu-indigo/20 selection:text-edu-indigo bg-white relative`}>
+      <body style={{ backgroundColor: '#00140c', color: '#f8fafc' }} className={`${inter.variable} ${poppins.variable} font-sans antialiased relative`}>
         <AuthProvider>
           <Toaster 
             position="top-right"

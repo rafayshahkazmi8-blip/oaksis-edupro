@@ -12,38 +12,47 @@ import Link from "next/link";
 
 const AboutPage = () => {
   return (
-    <main className="min-h-screen flex flex-col bg-white selection:bg-primary selection:text-white">
+    <main className="min-h-screen flex flex-col bg-primary-50 selection:bg-primary selection:text-white">
       <Navbar />
 
-      {/* ── Light Hero Section with Box Pattern ── */}
-      <section className="pt-36 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-white relative border-b border-gray-100 bg-box-pattern">
+      {/* ── Hero Section with Video Background ── */}
+      <section className="pt-36 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-primary-900 relative border-b border-primary-700">
+        <video
+          src="/video_f17a7e97501e.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-primary-900/90" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="text-center lg:text-left">
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-primary-50 text-primary rounded-xl text-[10px] font-black uppercase tracking-widest mb-6 border border-primary-100"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-golden/20 text-golden rounded-xl text-[10px] font-black uppercase tracking-widest mb-6 border border-golden/30"
               >
                 <Sparkles className="w-4 h-4" />
-                <span>Pioneering Digital Education</span>
+                <span className="text-golden">Pioneering Digital Education</span>
               </motion.div>
               <motion.h1 
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
-                className="text-3xl md:text-6xl font-black text-gray-900 mb-6 tracking-tight leading-tight"
+                className="text-3xl md:text-6xl font-black text-white mb-6 tracking-tight leading-tight"
               >
                 Architecting the <br />
-                <span className="text-primary">Future of Learning</span>
+                <span className="text-golden">Future of Learning</span>
               </motion.h1>
               <motion.p 
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="text-gray-500 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium"
+                className="text-gray-300 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium"
               >
-                EduPro Academy was founded on a singular vision: to democratize access to elite, expert-led academic training for high-achievers worldwide.
+                We were founded on a singular vision: to democratize access to elite, expert-led academic training for high-achievers worldwide.
               </motion.p>
             </div>
 
@@ -60,16 +69,16 @@ const AboutPage = () => {
                   alt="Our Vision" 
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-primary/5" />
+                <div className="absolute inset-0 bg-golden/5" />
               </div>
               {/* Badge bubble */}
               <div className="absolute -bottom-8 -right-8 bg-white border border-gray-100 p-6 rounded-2xl shadow-2xl flex items-center gap-4">
-                <div className="w-12 h-12 bg-primary-50 border border-primary-100 rounded-xl flex items-center justify-center shadow-sm">
-                  <Award className="w-6 h-6 text-primary" />
+                <div className="w-12 h-12 bg-golden/10 border border-golden/30 rounded-xl flex items-center justify-center shadow-sm">
+                  <Award className="w-6 h-6 text-golden" />
                 </div>
                 <div>
                   <p className="text-[10px] text-gray-400 font-black uppercase tracking-widest">Est. Quality</p>
-                  <p className="text-xl font-black text-primary leading-none mt-1">Global Standard</p>
+                  <p className="text-xl font-black text-golden leading-none mt-1">Global Standard</p>
                 </div>
               </div>
             </motion.div>
@@ -78,7 +87,7 @@ const AboutPage = () => {
       </section>
 
       {/* ── Content Sections ── */}
-      <section className="py-32 bg-white">
+      <section className="py-32 bg-primary-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-32">
             {[
@@ -86,26 +95,26 @@ const AboutPage = () => {
               { title: "Global Impact", desc: "Empowering 50,000+ students across 25+ countries to achieve their academic dreams.", icon: Globe },
               { title: "Elite Faculty", desc: "Access to the top 1% of educators from Cambridge, Oxford, and Ivy League backgrounds.", icon: Users },
             ].map((card, i) => (
-              <div key={i} className="p-10 rounded-[2rem] border border-gray-100 bg-gray-50 hover:border-primary/20 hover:bg-white hover:shadow-2xl transition-all group">
-                <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mb-8 shadow-sm group-hover:scale-110 transition-transform border border-gray-100">
-                  <card.icon className="w-7 h-7 text-primary" />
+              <div key={i} className="p-10 rounded-[2rem] border border-primary-700/30 bg-primary-900/20 hover:border-golden/50 hover:bg-primary-900/40 hover:shadow-2xl transition-all group">
+                <div className="w-14 h-14 bg-golden/20 rounded-2xl flex items-center justify-center mb-8 shadow-sm group-hover:scale-110 transition-transform border border-golden/30">
+                  <card.icon className="w-7 h-7 text-golden" />
                 </div>
-                <h3 className="text-xl font-black text-gray-900 mb-4 tracking-tight">{card.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed font-medium">{card.desc}</p>
+                <h3 className="text-xl font-black text-white mb-4 tracking-tight">{card.title}</h3>
+                <p className="text-gray-300 text-sm leading-relaxed font-medium">{card.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="bg-primary rounded-[3rem] p-12 md:p-24 text-white relative overflow-hidden">
+          <div className="bg-primary-800 rounded-[3rem] p-12 md:p-24 text-white relative overflow-hidden">
             <div className="absolute inset-0 bg-box-pattern opacity-[0.05] pointer-events-none" />
             
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               <div className="text-center lg:text-left">
                 <h2 className="text-3xl md:text-5xl font-black mb-8 leading-tight tracking-tight">Ready to start your trajectory?</h2>
                 <p className="text-white/60 text-lg mb-10 max-w-md mx-auto lg:mx-0 leading-relaxed font-medium">
-                  Join the thousands of students already mastering their future with EduPro Academy.
+                  Join the thousands of students already mastering their future.
                 </p>
-                <Link href="/courses" className="inline-flex items-center gap-3 bg-white text-primary px-10 py-5 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-gray-50 transition-all shadow-2xl shadow-black/10 active:scale-95 group">
+                <Link href="/courses" className="inline-flex items-center gap-3 bg-golden text-white px-10 py-5 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-golden-600 transition-all shadow-2xl shadow-golden/20 active:scale-95 group">
                   Get Started Now <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>

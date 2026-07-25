@@ -11,8 +11,8 @@ const paths = [
     icon: BookOpen,
     title: "Academic Excellence",
     description: "Master O/A Level curriculum with our elite instructors",
-    color: "from-blue-500/20 to-blue-600/10",
-    borderColor: "border-blue-400/30",
+    color: "from-green-500/20 to-green-600/10",
+    borderColor: "border-green-400/30",
     students: "12,500+",
     rating: "4.9",
     modules: 45,
@@ -43,10 +43,9 @@ const paths = [
 
 const InteractivePaths = () => {
   return (
-    <section className="section-container relative overflow-hidden">
-      {/* Background animation */}
-      <div className="absolute -top-40 left-0 w-[600px] h-[600px] bg-primary-100/20 rounded-full blur-3xl pointer-events-none animate-pulse" />
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-primary-50/30 rounded-full blur-3xl pointer-events-none" style={{ animationDelay: "2s" }} />
+    <section className="section-container bg-primary-50 relative overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-primary-100/50 rounded-full blur-3xl pointer-events-none" style={{ animationDelay: "2s" }} />
 
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-16 relative z-10">
