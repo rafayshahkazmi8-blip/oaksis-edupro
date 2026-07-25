@@ -68,7 +68,7 @@ export default function AdminLoginPage() {
             <GraduationCap className="text-white w-6 h-6" />
           </div>
           <div className="leading-none">
-            <span className="font-black text-2xl text-gray-900">Edu<span className="text-primary">Pro</span></span>
+            <span className="font-black text-2xl text-gray-900">OAK<span className="text-primary">SIS</span></span>
             <span className="block text-[8px] font-bold uppercase tracking-[0.3em] text-gray-400 mt-0.5">Academy</span>
           </div>
         </Link>
@@ -105,7 +105,7 @@ export default function AdminLoginPage() {
         </div>
 
         <p className="relative z-10 text-gray-300 text-[10px] font-black uppercase tracking-[0.3em]">
-          © 2025 EduPro Academy Global.
+          © 2025 OAKSIS Academy Global.
         </p>
       </div>
 
@@ -115,7 +115,7 @@ export default function AdminLoginPage() {
           <div className="lg:hidden flex justify-center mb-10">
              <Link href="/" className="flex items-center gap-3">
               <div className="bg-primary p-2 rounded-lg"><GraduationCap className="text-white w-5 h-5" /></div>
-              <span className="font-black text-xl text-gray-900 tracking-tight text-2xl">Edu<span className="text-primary">Pro</span></span>
+              <span className="font-black text-xl text-gray-900 tracking-tight text-2xl">OAK<span className="text-primary">SIS</span></span>
             </Link>
           </div>
 
@@ -147,7 +147,7 @@ export default function AdminLoginPage() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@edupro.academy"
+                  placeholder="admin@oaksis.academy"
                   required
                   className="w-full pl-14 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all text-sm font-bold text-gray-900"
                 />

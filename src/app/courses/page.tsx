@@ -95,17 +95,18 @@ const CoursesPage = () => {
             </div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1 }}
-              className="hidden lg:block relative"
+              transition={{ duration: 1, ease: "easeOut" }}
+              className="relative hidden lg:flex justify-center lg:justify-end"
             >
-              <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-[10px] border-white aspect-[4/3]">
+              <div className="relative z-10 rounded-2xl overflow-hidden border-4 border-white shadow-lg shadow-golden/10 w-full max-w-md h-80 transition-shadow duration-500">
                 <img 
                   src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&q=80&w=1200&h=900" 
                   alt="Academic Learning" 
                   className="w-full h-full object-cover"
                 />
+                <div className="absolute inset-0 bg-golden/5 mix-blend-overlay" />
               </div>
             </motion.div>
           </div>

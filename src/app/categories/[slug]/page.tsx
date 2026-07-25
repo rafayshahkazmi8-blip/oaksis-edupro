@@ -5,7 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CourseCard from "@/components/ui/CourseCard";
 import SubjectCard from "@/components/ui/SubjectCard";
-import { BookOpen, Loader2, Sparkles } from "lucide-react";
+import { BookOpen, Loader2, Sparkles, Award, CheckCircle2, Trophy, ShieldCheck, Zap } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import api from "@/lib/api";
 import { useParams } from "next/navigation";
@@ -75,6 +75,97 @@ const categoryDescriptions: { [key: string]: string } = {
   'o-levels': 'O-Levels exam preparation for various subjects',
 };
 
+const categoryHeroData: Record<string, { badge: string; title: React.ReactNode; image: string; description: string }> = {
+  'languages': {
+    badge: 'Language Academy',
+    title: (
+      <>
+        Master World Languages <br />
+        <span className="text-golden">With Native Experts</span>
+      </>
+    ),
+    image: '/images/LANGUAGES.jpg',
+    description: 'Master new languages including German, Spanish, French, Arabic, and more.',
+  },
+  'oa-level': {
+    badge: 'Cambridge & Edexcel Prep',
+    title: (
+      <>
+        Excel in O & A Level <br />
+        <span className="text-golden">Board Examinations</span>
+      </>
+    ),
+    image: '/images/oa-level.jpg',
+    description: 'Comprehensive preparation for O Level and A Level subjects including Math, Physics, Chemistry, and more.',
+  },
+  'o-levels': {
+    badge: 'Cambridge & Edexcel Prep',
+    title: (
+      <>
+        Excel in O & A Level <br />
+        <span className="text-golden">Board Examinations</span>
+      </>
+    ),
+    image: '/images/oa-level.jpg',
+    description: 'Comprehensive preparation for O Level and A Level subjects including Math, Physics, Chemistry, and more.',
+  },
+  'oa-levels': {
+    badge: 'Cambridge & Edexcel Prep',
+    title: (
+      <>
+        Excel in O & A Level <br />
+        <span className="text-golden">Board Examinations</span>
+      </>
+    ),
+    image: '/images/oa-level.jpg',
+    description: 'Comprehensive preparation for O Level and A Level subjects including Math, Physics, Chemistry, and more.',
+  },
+  'professional': {
+    badge: 'Career Excellence',
+    title: (
+      <>
+        Accelerate Growth with <br />
+        <span className="text-golden">Professional Courses</span>
+      </>
+    ),
+    image: '/images/professional cources.jpg',
+    description: 'Develop high-demand professional skills in Marketing, Finance, Business Management, and more.',
+  },
+  'professional-courses': {
+    badge: 'Career Excellence',
+    title: (
+      <>
+        Accelerate Growth with <br />
+        <span className="text-golden">Professional Courses</span>
+      </>
+    ),
+    image: '/images/professional cources.jpg',
+    description: 'Develop high-demand professional skills in Marketing, Finance, Business Management, and more.',
+  },
+  'technology': {
+    badge: 'Tech & Engineering',
+    title: (
+      <>
+        Master Cutting-Edge <br />
+        <span className="text-golden">Technology & Software</span>
+      </>
+    ),
+    image: '/images/technology.jpg',
+    description: 'Master programming, web development, Python, data science, and cutting-edge technology.',
+  },
+  'tech': {
+    badge: 'Tech & Engineering',
+    title: (
+      <>
+        Master Cutting-Edge <br />
+        <span className="text-golden">Technology & Software</span>
+      </>
+    ),
+    image: '/images/technology.jpg',
+    description: 'Master programming, web development, Python, data science, and cutting-edge technology.',
+  },
+};
+
 export default function CategoryPage() {
   const params = useParams();
   const slug = params.slug as string;
@@ -83,6 +174,18 @@ export default function CategoryPage() {
 
   const displayName = categoryDisplayNames[slug] || slug;
   const description = categoryDescriptions[slug] || 'Explore courses in this category';
+
+  const currentHero = categoryHeroData[slug] || {
+    badge: `${displayName} Academy`,
+    title: (
+      <>
+        Discover Excellence in <br />
+        <span className="text-golden">{displayName}</span>
+      </>
+    ),
+    image: '/images/technology.jpg',
+    description: description,
+  };
 
   useEffect(() => {
     const fetchCourses = async () => {
@@ -111,6 +214,85 @@ export default function CategoryPage() {
   return (
     <main className="min-h-screen flex flex-col bg-primary-50 selection:bg-primary selection:text-white">
       <Navbar />
+
+      {/* ── Hero Section with Video Background ── */}
+      <section className="pt-36 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-primary-900 relative border-b border-primary-700">
+        <video
+          src="/video_f17a7e97501e.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-primary-900/90" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            {/* 50% Left Column: Heading & Details */}
+            <div className="text-center lg:text-left">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-golden/20 text-golden rounded-xl text-[10px] font-black uppercase tracking-widest mb-6 border border-golden/30"
+              >
+                <Sparkles className="w-4 h-4 text-golden" />
+                <span>{currentHero.badge}</span>
+              </motion.div>
+              <motion.h1 
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="text-3xl md:text-6xl font-black text-white mb-6 tracking-tight leading-tight"
+              >
+                {currentHero.title}
+              </motion.h1>
+              <motion.p 
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="text-gray-300 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium"
+              >
+                {currentHero.description}
+              </motion.p>
+            </div>
+
+            {/* 50% Right Column: Image (Compact Sized) */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1, ease: "easeOut" }}
+              className="relative hidden lg:flex justify-center lg:justify-end"
+            >
+              <div className="relative z-10 rounded-2xl overflow-hidden border-4 border-white shadow-lg shadow-golden/10 w-full max-w-md h-80 transition-shadow duration-500">
+                <img 
+                  src={currentHero.image} 
+                  alt={displayName} 
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-golden/5 mix-blend-overlay" />
+              </div>
+
+              {/* Floating Badge Card - Top Right */}
+              <motion.div
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -top-5 -right-5 bg-white p-3 px-4 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-3 z-20 hover:shadow-2xl hover:border-golden/30 transition-all duration-300"
+              >
+                <div className="w-9 h-9 bg-golden/10 border border-golden/30 rounded-xl flex items-center justify-center shadow-sm">
+                  <Award className="w-4 h-4 text-golden" />
+                </div>
+                <div>
+                  <p className="text-gray-400 text-[8px] font-black uppercase tracking-widest">Quality Standard</p>
+                  <p className="text-golden font-black text-xs">Verified Academy</p>
+                </div>
+              </motion.div>
+
+              {/* Accent Glow */}
+              <div className="absolute -top-6 -right-6 w-28 h-28 bg-golden/10 rounded-full blur-2xl pointer-events-none" />
+            </motion.div>
+          </div>
+        </div>
+      </section>
 
       {/* ── Subject Cards Section (for Languages) ── */}
       {slug === 'languages' && (

@@ -110,111 +110,139 @@ html {
    ============================================================ */
 
 /* 1. Global Background Conversion */
-body:not(.dashboard-theme) .bg-white, 
-body:not(.dashboard-theme) .bg-primary-50, 
-body:not(.dashboard-theme) .bg-primary-50\/50, 
-body:not(.dashboard-theme) .bg-primary-100, 
-body:not(.dashboard-theme) .bg-primary-100\/50, 
-body:not(.dashboard-theme) .bg-slate-50, 
-body:not(.dashboard-theme) .bg-gray-50, 
-body:not(.dashboard-theme) .bg-slate-100,
-body:not(.dashboard-theme) .bg-gray-100,
-body:not(.dashboard-theme) .from-primary-50,
-body:not(.dashboard-theme) .to-primary-100,
-body:not(.dashboard-theme) .from-primary-200\/20 {
+body:not(.dashboard-theme):not(.auth-theme) .bg-white, 
+body:not(.dashboard-theme):not(.auth-theme) .bg-primary-50, 
+body:not(.dashboard-theme):not(.auth-theme) .bg-primary-50\/50, 
+body:not(.dashboard-theme):not(.auth-theme) .bg-primary-100, 
+body:not(.dashboard-theme):not(.auth-theme) .bg-primary-100\/50, 
+body:not(.dashboard-theme):not(.auth-theme) .bg-slate-50, 
+body:not(.dashboard-theme):not(.auth-theme) .bg-gray-50, 
+body:not(.dashboard-theme):not(.auth-theme) .bg-slate-100,
+body:not(.dashboard-theme):not(.auth-theme) .bg-gray-100,
+body:not(.dashboard-theme):not(.auth-theme) .from-primary-50,
+body:not(.dashboard-theme):not(.auth-theme) .to-primary-100,
+body:not(.dashboard-theme):not(.auth-theme) .from-primary-200\/20 {
   background-color: #00140c !important;
   background-image: none !important;
   color: #f8fafc !important;
 }
 
 /* Hide bright decorative background blobs (thapay) on dark theme */
-body:not(.dashboard-theme) .blur-3xl,
-body:not(.dashboard-theme) .blur-2xl,
-body:not(.dashboard-theme) .blur-\[120px\] {
+body:not(.dashboard-theme):not(.auth-theme) .blur-3xl,
+body:not(.dashboard-theme):not(.auth-theme) .blur-2xl,
+body:not(.dashboard-theme):not(.auth-theme) .blur-\[120px\] {
   display: none !important;
 }
 
 /* 2. Global Text Colors Adjustment */
-body:not(.dashboard-theme) .text-black,
-body:not(.dashboard-theme) .text-slate-900, 
-body:not(.dashboard-theme) .text-gray-900, 
-body:not(.dashboard-theme) .text-slate-800, 
-body:not(.dashboard-theme) .text-gray-800, 
-body:not(.dashboard-theme) .text-slate-700, 
-body:not(.dashboard-theme) .text-gray-700, 
-body:not(.dashboard-theme) .text-slate-600, 
-body:not(.dashboard-theme) .text-gray-600, 
-body:not(.dashboard-theme) .text-edu-slate-900, 
-body:not(.dashboard-theme) .text-gray-500 {
+body:not(.dashboard-theme):not(.auth-theme) .text-black,
+body:not(.dashboard-theme):not(.auth-theme) .text-slate-900, 
+body:not(.dashboard-theme):not(.auth-theme) .text-gray-900, 
+body:not(.dashboard-theme):not(.auth-theme) .text-slate-800, 
+body:not(.dashboard-theme):not(.auth-theme) .text-gray-800, 
+body:not(.dashboard-theme):not(.auth-theme) .text-slate-700, 
+body:not(.dashboard-theme):not(.auth-theme) .text-gray-700, 
+body:not(.dashboard-theme):not(.auth-theme) .text-slate-600, 
+body:not(.dashboard-theme):not(.auth-theme) .text-gray-600, 
+body:not(.dashboard-theme):not(.auth-theme) .text-edu-slate-900, 
+body:not(.dashboard-theme):not(.auth-theme) .text-gray-500 {
   color: #e2e8f0 !important;
 }
 
 /* Headings adjustment */
-body:not(.dashboard-theme) h1, 
-body:not(.dashboard-theme) h2, 
-body:not(.dashboard-theme) h3, 
-body:not(.dashboard-theme) h4, 
-body:not(.dashboard-theme) h5, 
-body:not(.dashboard-theme) h6 {
+body:not(.dashboard-theme):not(.auth-theme) h1, 
+body:not(.dashboard-theme):not(.auth-theme) h2, 
+body:not(.dashboard-theme):not(.auth-theme) h3, 
+body:not(.dashboard-theme):not(.auth-theme) h4, 
+body:not(.dashboard-theme):not(.auth-theme) h5, 
+body:not(.dashboard-theme):not(.auth-theme) h6 {
   color: #ffffff !important;
 }
 
 /* Keep golden spans golden */
-body:not(.dashboard-theme) .text-golden {
+body:not(.dashboard-theme):not(.auth-theme) .text-golden {
   color: #D4AF37 !important;
 }
 
 /* 3. Card Elements Styling (Make cards visible and fix hover patches) */
-body:not(.dashboard-theme) .bg-white.rounded-2xl,
-body:not(.dashboard-theme) .bg-primary-50\/50.border,
-body:not(.dashboard-theme) .bg-white.border,
-body:not(.dashboard-theme) .bg-gray-50.border {
+body:not(.dashboard-theme):not(.auth-theme) .bg-white.rounded-2xl,
+body:not(.dashboard-theme):not(.auth-theme) .bg-primary-50\/50.border,
+body:not(.dashboard-theme):not(.auth-theme) .bg-white.border,
+body:not(.dashboard-theme):not(.auth-theme) .bg-gray-50.border {
   background-color: #002212 !important;
   border-color: #004d26 !important;
 }
-body:not(.dashboard-theme) .hover\:bg-white:hover,
-body:not(.dashboard-theme) .hover\:bg-primary-50:hover,
-body:not(.dashboard-theme) .hover\:bg-primary-50\/50:hover {
+body:not(.dashboard-theme):not(.auth-theme) .hover\:bg-white:hover,
+body:not(.dashboard-theme):not(.auth-theme) .hover\:bg-primary-50:hover,
+body:not(.dashboard-theme):not(.auth-theme) .hover\:bg-primary-50\/50:hover {
   background-color: #00331a !important;
   border-color: #006633 !important;
 }
 
 /* 4. Navbar Overlay & Styling */
-body:not(.dashboard-theme) nav.bg-white\/95,
-body:not(.dashboard-theme) nav.bg-gradient-to-b {
+body:not(.dashboard-theme):not(.auth-theme) nav.bg-white\/95,
+body:not(.dashboard-theme):not(.auth-theme) nav.bg-gradient-to-b {
   background-color: #00140c/90 !important;
   background-image: none !important;
   border-color: #002916 !important;
 }
-body:not(.dashboard-theme) nav a, 
-body:not(.dashboard-theme) nav button {
+body:not(.dashboard-theme):not(.auth-theme) nav a, 
+body:not(.dashboard-theme):not(.auth-theme) nav button {
   color: #e2e8f0 !important;
 }
-body:not(.dashboard-theme) nav a:hover, 
-body:not(.dashboard-theme) nav button:hover {
+body:not(.dashboard-theme):not(.auth-theme) nav a:hover, 
+body:not(.dashboard-theme):not(.auth-theme) nav button:hover {
   color: #D4AF37 !important;
 }
 
 /* 5. Tooltips, Popovers & Search overlays */
-body:not(.dashboard-theme) .fixed.bg-white {
+body:not(.dashboard-theme):not(.auth-theme) .fixed.bg-white {
   background-color: #00140c !important;
 }
-body:not(.dashboard-theme) .fixed.bg-white input {
+body:not(.dashboard-theme):not(.auth-theme) .fixed.bg-white input {
   color: #ffffff !important;
   border-color: #003d1f !important;
 }
 
 /* 6. Form inputs adjustment */
-body:not(.dashboard-theme) input, 
-body:not(.dashboard-theme) textarea, 
-body:not(.dashboard-theme) select {
+body:not(.dashboard-theme):not(.auth-theme) input, 
+body:not(.dashboard-theme):not(.auth-theme) textarea, 
+body:not(.dashboard-theme):not(.auth-theme) select {
   background-color: #002916 !important;
   color: #ffffff !important;
   border-color: #003d1f !important;
 }
-body:not(.dashboard-theme) input::placeholder, 
-body:not(.dashboard-theme) textarea::placeholder {
+body:not(.dashboard-theme):not(.auth-theme) input::placeholder, 
+body:not(.dashboard-theme):not(.auth-theme) textarea::placeholder {
   color: #94a3b8 !important;
+}
+
+/* ============================================================
+   AUTH THEME — applied via body.auth-theme
+   ============================================================ */
+body.auth-theme {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+body.auth-theme .bg-white {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+body.auth-theme .bg-gray-50 {
+  background-color: #f9fafb !important;
+}
+body.auth-theme input {
+  background-color: #f9fafb !important;
+  color: #0f172a !important;
+  border-color: #f3f4f6 !important;
+}
+body.auth-theme input:focus {
+  background-color: #ffffff !important;
+  border-color: #006633 !important;
+}
+body.auth-theme .hover\:bg-gray-50:hover {
+  background-color: #f3f4f6 !important;
+  border-color: #e5e7eb !important;
 }
 
 /* ── Custom Patterns ───────────────────────────────────── */

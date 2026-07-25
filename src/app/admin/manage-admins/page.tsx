@@ -232,7 +232,7 @@ export default function ManageAdmins() {
                   value={formData.email}
                   onChange={e => setFormData({...formData, email: e.target.value})}
                   className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:border-primary focus:bg-white transition-all font-bold text-gray-900 text-sm"
-                  placeholder="john@edupro.academy"
+                  placeholder="john@oaksis.academy"
                 />
               </div>
             </div>

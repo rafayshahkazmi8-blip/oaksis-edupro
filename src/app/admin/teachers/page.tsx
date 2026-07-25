@@ -272,7 +272,7 @@ export default function AdminTeachers() {
             <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">System Email</label>
             <input
               type="email"
-              placeholder="email@edupro.academy"
+              placeholder="email@oaksis.academy"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               className="w-full px-5 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold text-gray-900 focus:outline-none focus:ring-4 focus:ring-primary/5 transition-all"
